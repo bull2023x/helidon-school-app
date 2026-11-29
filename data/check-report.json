@@ -1,12 +1,9 @@
 {
-  "status": "reviewed_seed",
+  "finishedAt": "2026-11-29T22:45:43+00:00",
   "targetAdmissionYear": 2027,
-  "reviewedAt": "2026-11-25T11:07:10+09:00",
-  "counts": {
-    "totalRecords": 110,
-    "datesAndCapacityReviewed": 77,
-    "partiallyReviewed": 10,
-    "unverified": 23
-  },
-  "note": "公式資料の内容確認結果。通信成功件数・取得日時とは別。"
+  "checked": 110,
+  "retrieved": 96,
+  "failed": 14,
+  "appliedFields": 0,
+  "note": "取得成功は内容確認を意味しません。更新候補は年度・入試区分の照合が必要です。"
 }
