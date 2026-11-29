@@ -680,7 +680,7 @@
     "subjects": 107,
     "alternateSubjects": 107,
     "interview": 80,
-    "englishQualificationBenefit": 39,
+    "englishQualificationBenefit": 40,
     "notes": 107
   },
   "records": [
@@ -3890,27 +3890,38 @@
         "subjects",
         "alternateSubjects",
         "interview",
+        "englishQualificationBenefit",
         "notes"
       ],
-      "unverifiedFields": [
-        "englishQualificationBenefit"
-      ],
-      "reviewNote": "2027年度の公式資料を項目ごとに照合。未確認と表示する項目は内容を確定できていません。日程には終了済みの回を含み、予定版はその旨を明記しています。",
+      "unverifiedFields": [],
+      "reviewNote": "2027年度一般入試要項のGLC欄を再確認。帰国生入試とは区別し、外部英語資格の優遇は一般入試要項への記載有無を表示。募集定員の共通枠は2027年度帰国生要項でも確認。",
       "sources": [
         {
           "url": "https://kng.ed.jp/wp-content/uploads/2026/10/20261023.pdf",
-          "pages": "4",
+          "pages": "PDF4–6ページ（冊子p.1–3）",
           "admissionYear": 2027,
           "fields": [
-            "examDates",
             "capacity",
+            "examDates",
             "subjects",
+            "alternateSubjects",
             "interview",
+            "englishQualificationBenefit",
             "notes"
           ],
-          "verifiedAt": "2026-11-25T11:07:10+09:00"
+          "verifiedAt": "2026-11-29T13:04:18+09:00"
+        },
+        {
+          "url": "https://kng.ed.jp/wp-content/uploads/2026/10/2026101601.pdf",
+          "pages": "PDF4ページ（冊子p.1）",
+          "admissionYear": 2027,
+          "fields": [
+            "capacity"
+          ],
+          "verifiedAt": "2026-11-29T13:04:18+09:00"
         }
-      ]
+      ],
+      "checkedAt": "2026-11-29T13:04:18+09:00"
     },
     {
       "id": 99,
@@ -4309,7 +4320,7 @@
       ]
     }
   ],
-  "latestAmendedAt": "2026-11-27T09:38:53+09:00",
+  "latestAmendedAt": "2026-11-29T13:04:18+09:00",
   "amendments": [
     {
       "checkedAt": "2026-11-27T09:38:53+09:00",
@@ -4328,6 +4339,26 @@
       },
       "finding": "面接および資格による加点・試験免除の記載なし。国内Honors/Advancedの英語ペアワークは明記。",
       "scope": "かえつ有明中学校の2行のみ再確認。ほかの学校の再確認日時は更新していない。"
+    },
+    {
+      "checkedAt": "2026-11-29T13:04:18+09:00",
+      "ids": [
+        98
+      ],
+      "fields": [
+        "capacity",
+        "examDates",
+        "subjects",
+        "alternateSubjects",
+        "interview",
+        "englishQualificationBenefit",
+        "notes"
+      ],
+      "sourceUrl": "https://kng.ed.jp/wp-content/uploads/2026/10/20261023.pdf",
+      "pages": "PDF4–6ページ（冊子p.1–3）",
+      "additionalSourceUrl": "https://kng.ed.jp/wp-content/uploads/2026/10/2026101601.pdf",
+      "finding": "一般GLCの時程・科目・面接・DLC/LC判定・出願等を再確認。英語資格による加点・換算・免除の記載なし。共通募集定員も帰国生要項で照合。",
+      "scope": "ID98のみ。ID97の帰国生入試や他校は変更していない。"
     }
   ]
 }

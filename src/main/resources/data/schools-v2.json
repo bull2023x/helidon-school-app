@@ -9642,72 +9642,93 @@
     "id": 98,
     "schoolName": "開智日本橋学園中学校",
     "category": "英語受験",
-    "capacity": "GLC30名（帰国生・一般GLC入試を合わせたコース定員）",
-    "examDates": "2027-02-01（午前・GLC）, 2027-02-04（午前・GLC）",
-    "subjects": "国語・算数・英語G（エッセイ）、英語・日本語の口頭試問と面接",
-    "alternateSubjects": "確認した科目の内訳：国語・算数・英語G（エッセイ）、英語・日本語の口頭試問と面接",
-    "interview": "受験生のみ約10分。複数回受験でも毎回実施。",
-    "englishQualificationBenefit": "2027年度の公式情報を未確認",
-    "notes": "2027年度一般入試。回ごとの全コース合計募集人数をGLC単独の人数として表示していません。",
+    "capacity": "GLC30名（帰国生・一般GLC入試を合わせたコース定員。各回の全コース合計募集人数とは別）",
+    "examDates": "2027-02-01（午前・GLC）, 2027-02-04（午前・GLC）。いずれも8:30集合。",
+    "subjects": "国語・算数・英語G（エッセイライティング）各50分、口頭試問・面接（英語・日本語）",
+    "alternateSubjects": "国語50分・算数50分・英語G（エッセイライティング）50分。筆記8:40〜11:40、終了後に口頭試問・面接。国語・算数は同じ回の一般2科入試と同一問題。",
+    "interview": "あり。英語・日本語の口頭試問・面接、受験生のみ約10分。筆記試験終了後に実施し、複数回受験でも毎回実施。",
+    "englishQualificationBenefit": "英検等の外部資格による加点・得点換算・試験免除は、2027年度一般入試要項に記載なし。",
+    "notes": "2027年度一般GLC入試。国語・算数2科の合計点でDLC・LCも判定。GLC合格者が2/1午後の特待生入試に合格するとGLC特待。出願は1/10 9:00〜各試験日当日6:00。受験料2万円（本校は帰国生入試を含め複数回受験可）。",
     "infoLink": "https://kng.ed.jp/wp-content/uploads/2026/10/20261023.pdf",
     "admissionYear": 2027,
     "targetAdmissionYear": 2027,
-    "verifiedAt": "2026-11-25T11:07:10+09:00",
+    "verifiedAt": "2026-11-29T13:04:18+09:00",
     "fieldVerification": {
       "examDates": {
         "admissionYear": 2027,
         "sourceUrl": "https://kng.ed.jp/wp-content/uploads/2026/10/20261023.pdf",
-        "verifiedAt": "2026-11-25T11:07:10+09:00",
-        "pages": "4"
+        "verifiedAt": "2026-11-29T13:04:18+09:00",
+        "pages": "PDF4ページ（冊子p.1）"
       },
       "capacity": {
         "admissionYear": 2027,
         "sourceUrl": "https://kng.ed.jp/wp-content/uploads/2026/10/20261023.pdf",
-        "verifiedAt": "2026-11-25T11:07:10+09:00",
-        "pages": "4"
+        "verifiedAt": "2026-11-29T13:04:18+09:00",
+        "pages": "PDF4ページ（冊子p.1）",
+        "additionalSourceUrl": "https://kng.ed.jp/wp-content/uploads/2026/10/2026101601.pdf",
+        "note": "2027年度帰国生入試改訂版PDF4ページ（冊子p.1）にも、GLC30名は一般GLC入試を含む旨を明記。"
       },
       "subjects": {
         "admissionYear": 2027,
         "sourceUrl": "https://kng.ed.jp/wp-content/uploads/2026/10/20261023.pdf",
-        "verifiedAt": "2026-11-25T11:07:10+09:00",
-        "pages": "4"
+        "verifiedAt": "2026-11-29T13:04:18+09:00",
+        "pages": "PDF4ページ（冊子p.1）"
       },
       "interview": {
         "admissionYear": 2027,
         "sourceUrl": "https://kng.ed.jp/wp-content/uploads/2026/10/20261023.pdf",
-        "verifiedAt": "2026-11-25T11:07:10+09:00",
-        "pages": "4"
+        "verifiedAt": "2026-11-29T13:04:18+09:00",
+        "pages": "PDF4ページ（冊子p.1）"
       },
       "notes": {
         "admissionYear": 2027,
         "sourceUrl": "https://kng.ed.jp/wp-content/uploads/2026/10/20261023.pdf",
-        "verifiedAt": "2026-11-25T11:07:10+09:00",
-        "pages": "4"
+        "verifiedAt": "2026-11-29T13:04:18+09:00",
+        "pages": "PDF4–5ページ（冊子p.1–2）"
       },
       "alternateSubjects": {
         "admissionYear": 2027,
         "sourceUrl": "https://kng.ed.jp/wp-content/uploads/2026/10/20261023.pdf",
-        "verifiedAt": "2026-11-25T11:07:10+09:00",
-        "pages": "4"
+        "verifiedAt": "2026-11-29T13:04:18+09:00",
+        "pages": "PDF4ページ（冊子p.1）"
+      },
+      "englishQualificationBenefit": {
+        "admissionYear": 2027,
+        "sourceUrl": "https://kng.ed.jp/wp-content/uploads/2026/10/20261023.pdf",
+        "verifiedAt": "2026-11-29T13:04:18+09:00",
+        "pages": "PDF4–6ページ（冊子p.1–3）",
+        "finding": "not_listed",
+        "note": "一般入試要項のGLC選考方法・出願書類・特待制度を確認した記載状況。帰国生入試の任意資格提出を一般GLCの優遇とみなしていない。"
       }
     },
     "admissionsSources": [
       {
         "url": "https://kng.ed.jp/wp-content/uploads/2026/10/20261023.pdf",
-        "pages": "4",
+        "pages": "PDF4–6ページ（冊子p.1–3）",
         "admissionYear": 2027,
         "fields": [
-          "examDates",
           "capacity",
+          "examDates",
           "subjects",
+          "alternateSubjects",
           "interview",
+          "englishQualificationBenefit",
           "notes"
         ],
-        "verifiedAt": "2026-11-25T11:07:10+09:00"
+        "verifiedAt": "2026-11-29T13:04:18+09:00"
+      },
+      {
+        "url": "https://kng.ed.jp/wp-content/uploads/2026/10/2026101601.pdf",
+        "pages": "PDF4ページ（冊子p.1）",
+        "admissionYear": 2027,
+        "fields": [
+          "capacity"
+        ],
+        "verifiedAt": "2026-11-29T13:04:18+09:00"
       }
     ],
     "verificationStatusLabel": "日程・人数を確認済み",
-    "verificationNote": "2027年度の公式資料を項目ごとに照合。未確認と表示する項目は内容を確定できていません。日程には終了済みの回を含み、予定版はその旨を明記しています。",
+    "verificationNote": "2027年度一般入試要項のGLC欄を再確認。帰国生入試とは区別し、外部英語資格の優遇は一般入試要項への記載有無を表示。募集定員の共通枠は2027年度帰国生要項でも確認。",
     "deviationReference": {
       "admissionYear": 2027,
       "metric": "四谷大塚 Aライン80偏差値",
