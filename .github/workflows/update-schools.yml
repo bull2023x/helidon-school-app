@@ -2,8 +2,10 @@ name: Update schools JSON
 
 on:
   schedule:
-    # GitHub Actions cron is UTC: Sunday 18:00 = Monday 03:00 JST.
-    - cron: '0 18 * * 0'
+    # Avoid the busiest minute. Primary: Monday 03:17 JST.
+    - cron: '17 18 * * 0'
+    # Backup: Monday 09:47 JST; skip if this week's collection is complete.
+    - cron: '47 0 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -15,34 +17,55 @@ jobs:
       group: update-schools-data
       cancel-in-progress: false
     runs-on: ubuntu-latest
+    timeout-minutes: 45
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check whether this week needs collection
+        id: due
+        env:
+          FORCE_REFRESH: ${{ github.event_name == 'workflow_dispatch' }}
+        run: python3 scripts/weekly_update.py due >> "$GITHUB_OUTPUT"
+
+      - name: Skip completed weekly collection
+        if: steps.due.outputs.run_update != 'true'
+        run: echo '今週の収集は完了済みのため、予備実行をスキップしました。' >> "$GITHUB_STEP_SUMMARY"
+
       - name: Set up Python
+        if: steps.due.outputs.run_update == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Install dependencies
+        if: steps.due.outputs.run_update == 'true'
         run: |
           pip install -r requirements.txt
 
       - name: Test admissions year rules
+        if: steps.due.outputs.run_update == 'true'
         run: python -m unittest discover -s tests -p 'test_*.py' -v
 
       - name: Run updater
+        if: steps.due.outputs.run_update == 'true'
         run: |
           python scripts/update_schools.py \
             --input data/schools-v2.json \
             --output data/schools-v2.json \
             --pretty --refresh
 
+      - name: Verify collection results and summarize
+        if: steps.due.outputs.run_update == 'true'
+        run: python scripts/weekly_update.py summary
+
       - name: Validate and synchronize bundled school data
+        if: steps.due.outputs.run_update == 'true'
         run: python scripts/validate_admissions.py --sync
 
       - name: Commit and push if changed
+        if: steps.due.outputs.run_update == 'true'
         run: |
           if git diff --quiet; then
             echo "No changes"
