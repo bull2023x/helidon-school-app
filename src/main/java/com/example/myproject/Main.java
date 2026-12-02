@@ -518,7 +518,8 @@ private static String loginPageHtml(String message) {
         res.header("Content-Type", "application/json; charset=UTF-8");
         res.send("{"
                 + "\"dataVersion\":\"" + dataVersion + "\","
-                + "\"recordCount\":" + recordCount
+                + "\"recordCount\":" + recordCount + ","
+                + "\"webPush\":true"
                 + "}");
     } catch (Exception e) {
         e.printStackTrace();

@@ -31,7 +31,12 @@ final class WebPushService {
     private final String origin;
     private final ScheduledExecutorService worker=Executors.newSingleThreadScheduledExecutor(r -> { Thread t=new Thread(r,"school-push");t.setDaemon(true);return t; });
     private final AtomicBoolean queued=new AtomicBoolean();
-    private final HttpClient http=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(8)).followRedirects(HttpClient.Redirect.NEVER).build();
+    // Do not initialize the JDK TLS/HTTP stack while Helidon is building routes.
+    private volatile HttpClient http;
+    private synchronized HttpClient client() {
+        if(http==null) http=HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(8)).followRedirects(HttpClient.Redirect.NEVER).build();
+        return http;
+    }
     WebPushService(WebPushStore store,Supplier<List<SchoolV2>> schools,String origin) { this.store=store;this.schools=schools;this.origin=origin; }
     static void installCrypto() { if(Security.getProvider("BC")==null) Security.addProvider(new BouncyCastleProvider()); }
     static WebPushService fromEnvironment(Supplier<List<SchoolV2>> schools) {
@@ -47,7 +52,7 @@ final class WebPushService {
     }
     void start() {
         if(!store.configured()) return;
-        kick();
+        worker.schedule(this::processSafely,30,TimeUnit.SECONDS);
         // Let Neon scale to zero. Render startup also checks immediately after every deployment.
         worker.scheduleWithFixedDelay(this::processSafely,6,6,TimeUnit.HOURS);
     }
@@ -84,7 +89,7 @@ final class WebPushService {
         var prepared=push.prepare(notification);
         var request=HttpRequest.newBuilder(URI.create(prepared.getUrl())).timeout(Duration.ofSeconds(12));
         prepared.getHeaders().forEach(request::header);
-        return http.send(request.POST(HttpRequest.BodyPublishers.ofByteArray(prepared.getBody())).build(),HttpResponse.BodyHandlers.discarding()).statusCode();
+        return client().send(request.POST(HttpRequest.BodyPublishers.ofByteArray(prepared.getBody())).build(),HttpResponse.BodyHandlers.discarding()).statusCode();
     }
     private static final class SignedPush extends PushService {
         SignedPush(KeyPair pair, String subject) { super(pair,subject); }
@@ -120,6 +125,7 @@ final class WebPushService {
         if("cross-site".equals(req.headers().first(HeaderNames.create("Sec-Fetch-Site")).orElse(""))) throw new IllegalArgumentException("Invalid origin");
     }
     void register(HttpRouting.Builder routing) {
+        LOG.info("School Web Push routes registered; network initialization is deferred.");
         Map<String,String> files=Map.of("/push/push.js","push.js","/push/push.css","push.css","/school-push-sw.js","sw.js","/school.webmanifest","manifest.json","/push/icon.svg","icon.svg");
         files.forEach((path,file) -> routing.get(path,(req,res) -> {
             res.header("Content-Type",file.endsWith(".js")?"text/javascript; charset=UTF-8":file.endsWith(".css")?"text/css; charset=UTF-8":file.endsWith(".svg")?"image/svg+xml":"application/manifest+json");
