@@ -1,0 +1,12 @@
+#school-push { margin:10px 0; padding:10px 12px; border:1px solid #bed8d3; border-radius:6px; background:#f4faf8; font-size:13px; color:#173b36; }
+#school-push summary { cursor:pointer; font-weight:700; }
+#school-push p { line-height:1.6; margin:8px 0; }
+#school-push label { display:block; margin-bottom:5px; }
+#school-push select { max-width:100%; padding:6px; }
+#school-push button { margin:4px; padding:6px 10px; cursor:pointer; }
+#school-push button:disabled { cursor:default; }
+#school-push li { margin:4px 0; }
+#school-push .push-privacy { font-size:11px; color:#4b655f; }
+#school-push #push-status { font-weight:600; }
+tr:target { outline:3px solid #178d80; outline-offset:-3px; }
+@media(max-width:600px) { #school-push select { width:100%; } }

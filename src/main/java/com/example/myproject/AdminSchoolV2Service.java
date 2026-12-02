@@ -17,7 +17,9 @@ public class AdminSchoolV2Service {
     private AdminSchoolV2Service() {
     }
 
-    public static void register(HttpRouting.Builder routing) {
+    public static void register(HttpRouting.Builder routing) { register(routing, () -> {}); }
+
+    static void register(HttpRouting.Builder routing, Runnable afterPublish) {
         routing.post("/admin/api/schools-v2/upload", (req, res) -> {
             try {
                 String token = req.headers()
@@ -131,6 +133,7 @@ public class AdminSchoolV2Service {
 
                 jsonStore.replaceAll(schools);
                 DbInit.reloadFromJson();
+                afterPublish.run();
 
                 res.header("Content-Type", "application/json; charset=UTF-8");
                 res.send("""

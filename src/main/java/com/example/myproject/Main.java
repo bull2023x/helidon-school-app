@@ -392,7 +392,10 @@ private static String loginPageHtml(String message) {
         PageViewStore pageViews = PageViewStore.fromEnvironment();
         AdminAnalyticsService.register(routing, pageViews, System.getenv("ANALYTICS_ADMIN_TOKEN"));
 
-        AdminSchoolV2Service.register(routing);
+        WebPushService push = WebPushService.fromEnvironment(repositoryV2::findAll);
+        push.register(routing);
+        push.start();
+        AdminSchoolV2Service.register(routing, push::kick);
         routing
                 .register("/greet", new GreetService())
 
@@ -611,6 +614,9 @@ private static String loginPageHtml(String message) {
                               <meta charset="UTF-8">
                               <meta name="viewport" content="width=device-width, initial-scale=1">
                               <title>__ADMISSION_HEADING__</title>
+                              <link rel="manifest" href="/school.webmanifest">
+                              <link rel="stylesheet" href="/push/push.css">
+                              <script src="/push/push.js" defer></script>
                               <style>
                                 * { box-sizing: border-box; }
                                 body {
@@ -689,6 +695,7 @@ private static String loginPageHtml(String message) {
                                   <li><a href="https://note.com/naiveprince0507/n/nff78aea25f7f?app_launch=false" target="_blank" rel="noopener noreferrer">「英検＆TOEFLの全成績及び、出願7校の選び方を全部書く」</a></li>
                                 </ul>
                               </section>
+                              <section id="school-push" aria-label="学校の更新通知"></section>
                               __ADMISSION_SUMMARY__
                               <div style="margin-bottom: 12px;">
                                 <a href="/logout">ログアウト</a>
@@ -771,7 +778,7 @@ private static String loginPageHtml(String message) {
                                     .replace("__ADMISSION_HEADING__", escapeHtml(admissionsHeading(schools))));
 
                     for (SchoolV2 s : schools) {
-                        html.append("<tr data-deviation-values=\"").append(schoolDeviationValues(s)).append("\">")
+                        html.append("<tr id=\"school-").append(s.id).append("\" data-deviation-values=\"").append(schoolDeviationValues(s)).append("\">")
                                 .append("<td>").append(s.id).append("</td>")
                                 .append("<td>").append(escapeHtml(s.schoolName)).append("</td>")
                                 .append("<td>").append(escapeHtml(s.category != null && s.category.contains("帰国")
