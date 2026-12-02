@@ -2,7 +2,7 @@
   'use strict';
   const root = document.getElementById('school-push');
   if (!root) return;
-  root.innerHTML = `<details><summary>🔔 学校IDを選んで更新通知を受け取る・解除する（無料）</summary>
+  root.innerHTML = `<details><summary>🔔 学校IDを選んで更新通知を受け取る・解除する（無料） <a href="#push-technology" id="push-technology-link" aria-haspopup="dialog">このテクノロジーの説明詳細</a></summary>
     <p>メールアドレス不要。この端末・ブラウザーで登録した学校の公開情報が変更されたときに通知します。収集日時だけの更新は通知しません。</p>
     <p>iPhone・iPadは、共有メニューなどから「ホーム画面に追加」し、そのアイコンから開いて登録してください（iOS / iPadOS 16.4以降）。</p>
     <form id="push-form"><label for="push-school">学校ID・学校名を選択</label>
@@ -15,7 +15,33 @@
     </form>
     <p id="push-status" role="status" aria-live="polite">通知機能を確認しています…</p>
     <p class="push-privacy">保存するもの：通知の配信先・暗号化用の情報・選択した学校ID・登録管理用の識別子。メールアドレス、氏名、IPアドレスは、この通知機能では保存しません。配信にはブラウザー提供元の通知サービスを使用します。登録管理用の識別子はこのブラウザーに保存します。端末ごとに登録が必要です。180日間登録の保存操作がない場合は自動削除します。通知は端末の設定・接続状況により遅延や未達があります。無料運用の登録上限は全体で1,000ブラウザーです。</p>
-  </details>`;
+  </details>
+  <dialog id="push-technology" aria-labelledby="push-technology-title">
+    <header class="push-technology-header"><h2 id="push-technology-title" tabindex="-1" autofocus>Webプッシュ通知の仕組み</h2><button type="button" id="push-technology-close">閉じる</button></header>
+    <p><strong>Webプッシュ通知</strong>は、メールアドレスを登録せずに、WebサイトからスマホやPCの通知欄へお知らせを届ける技術です。</p>
+    <p>この学校アプリでは、次の流れで動きます。</p>
+    <ol>
+      <li><strong>学校を登録する</strong><p>利用者が<strong>ID＝77</strong>などの学校を選び、ブラウザーで通知を許可します。ブラウザーは、その端末へ通知を届けるための「配信先」と「暗号化用の鍵」を発行します。</p></li>
+      <li><strong>登録内容を保存する</strong><p>学校アプリが、選択した学校IDと通知先を、既存の<strong>Neonのデータベース</strong>に保存します。Renderが再起動しても登録は残ります。メールアドレスや氏名は保存しません。登録管理用の識別子は、このブラウザーに保存します。</p></li>
+      <li><strong>公開情報の変更を検出する</strong><p><strong>Helidonアプリ</strong>が、前回の公開内容と今回の内容を比較します。ID＝77の試験日・募集人数・科目などが変わった場合、ID＝77を登録した利用者向けに通知を作ります。取得日時だけの変更や、まだ公開していない更新候補では通知しません。</p></li>
+      <li><strong>暗号化して配信する</strong><p>通知を暗号化し、ChromeならGoogleなど、ブラウザー提供元のプッシュ配信サービスへ送ります。送信元の認証には<strong>VAPID</strong>という仕組みを使います。</p></li>
+      <li><strong>端末で表示する</strong><p>ブラウザーのバックグラウンド処理である<strong>Service Worker</strong>が通知を受け取り、OSへ表示を依頼します。サイトを開いていないときにも受信でき、通知を押すと学校アプリが開きます。</p></li>
+    </ol>
+    <h3>ブラウザーとOS、両方の通知許可が必要です</h3>
+    <p>Chromeが受信していても、macOSやWindows側でChromeの通知がオフになっていると、通知欄に表示されない場合があります。ブラウザー側とOS側の両方で通知を許可してください。集中モードなどの設定も表示に影響します。</p>
+    <p>iPhone・iPadは、iOS / iPadOS 16.4以降でサイトを「ホーム画面に追加」し、そのアイコンから開いて登録します。端末・ブラウザーごとの登録が必要です。</p>
+    <h3>費用と保存する情報</h3>
+    <p><strong>追加のメール配信契約や独自ドメインは不要です。</strong>このアプリは既存のRender・Neonの無料構成を使い、無料運用の上限を全体で1,000ブラウザーに設定しています。既存の無料枠を超えた場合は、通知が利用できなくなることがあります。</p>
+    <p>保存するのは通知先・暗号化用の情報・選択した学校ID・登録管理用の識別子などです。この通知機能ではメールアドレス・氏名・IPアドレスを保存しません。配信にはブラウザー提供元の通知サービスも関わるため、すべてのデータの取り扱いがなくなるわけではありません。</p>
+    <p>最後の登録保存から180日で期限切れとなります。端末の接続状態や設定、Renderの休止によって、通知が遅れたり届かなかったりする場合があります。登録後は「テスト通知を受け取る」で受信をご確認ください。</p>
+  </dialog>`;
+  const technology = root.querySelector('#push-technology');
+  root.querySelector('#push-technology-link').addEventListener('click', event => {
+    event.preventDefault();
+    event.stopPropagation();
+    technology.showModal();
+  });
+  root.querySelector('#push-technology-close').addEventListener('click', () => technology.close());
   const form = root.querySelector('form'), select = root.querySelector('select');
   const add = root.querySelector('#push-add'), save = root.querySelector('#push-save'), clear = root.querySelector('#push-clear');
   const test = root.querySelector('#push-test');

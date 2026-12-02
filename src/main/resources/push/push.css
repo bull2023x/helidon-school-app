@@ -10,3 +10,15 @@
 #school-push #push-status { font-weight:600; }
 tr:target { outline:3px solid #178d80; outline-offset:-3px; }
 @media(max-width:600px) { #school-push select { width:100%; } }
+
+#school-push summary a { display:inline-block; margin-inline-start:16px; font-weight:400; color:#075eac; text-decoration:underline; }
+#school-push dialog { width:min(760px, calc(100vw - 32px)); max-height:85vh; overflow-y:auto; padding:22px; border:1px solid #bed8d3; border-radius:10px; color:#173b36; background:#fff; font-size:14px; line-height:1.7; }
+#school-push dialog::backdrop { background:rgb(0 0 0 / 45%); }
+#school-push dialog h2 { font-size:20px; margin:0 0 12px; }
+#school-push dialog h3 { font-size:16px; margin:18px 0 6px; }
+#school-push dialog ol { padding-inline-start:24px; }
+#school-push dialog li { margin:12px 0; }
+#school-push dialog :focus-visible { outline:2px solid #176d68; outline-offset:3px; }
+#school-push .push-technology-header { position:sticky; top:-22px; display:flex; align-items:center; justify-content:space-between; gap:12px; background:#fff; margin:-22px -22px 14px; padding:16px 22px; border-bottom:1px solid #dbe7e4; }
+#school-push .push-technology-header h2 { margin:0; }
+#school-push .push-technology-header button { flex:none; }
