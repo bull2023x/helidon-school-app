@@ -643,7 +643,8 @@ private static String loginPageHtml(String message) {
                                 .review-note { font-size: 10px; color: #526875; margin-top: 4px; }
                                 .deviation-reference { border-top: 1px solid #ccd8df; margin-top: 6px; padding-top: 5px; font-size: 10px; line-height: 1.4; }
                                 .deviation-reference p { margin: 3px 0; }
-                                .toolbar { margin-bottom: 8px; }
+                                .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+                                #resetSort { padding: 5px 9px; font-size: 12px; cursor: pointer; }
                                 #searchBox { width: 340px; max-width: 100%; padding: 5px 7px; font-size: 12px; }
                                 #schoolTable { border-collapse: collapse; width: 100%; table-layout: fixed; font-size: 11px; }
                                 #schoolTable th, #schoolTable td {
@@ -706,6 +707,7 @@ private static String loginPageHtml(String message) {
 
                               <div class="toolbar">
                                 <input type="text" id="searchBox" placeholder="学校名・入試分類・試験日・備考などで検索">
+                                <button type="button" id="resetSort">ソートをリセット</button>
                                 <span id="visibleCount" role="status" aria-live="polite"></span>
                               </div>
 
@@ -850,6 +852,19 @@ html.append("""
               document.getElementById('visibleCount').textContent = visible + ' / ' + originalRows.length + ' 件';
             }
 
+            document.getElementById('resetSort').addEventListener('click', () => {
+              sortDirections = {};
+              categorySort.value = '';
+              deviationSort.value = '';
+              table.querySelectorAll('th').forEach(th => {
+                th.classList.remove('sort-asc', 'sort-desc');
+                th.setAttribute('aria-sort', 'none');
+              });
+              categoryMenu.open = false;
+              deviationMenu.open = false;
+              originalRows.forEach(row => tbody.appendChild(row));
+              applyFilters();
+            });
             searchBox.addEventListener('input', applyFilters);
             categoryFilter.addEventListener('change', applyFilters);
             deviationFilter.addEventListener('change', applyFilters);
