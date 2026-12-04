@@ -22,6 +22,7 @@ import requests
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 from admission_rules import target_admission_year, source_admission_year
+from validate_admissions import FIELDS, verified
 
 REQUIRED = ("schoolName", "category", "capacity", "examDates", "subjects", "alternateSubjects", "interview", "englishQualificationBenefit", "notes", "infoLink")
 UPDATE_FIELDS = {"capacity", "examDates", "subjects", "interview", "englishQualificationBenefit"}
@@ -34,6 +35,8 @@ PDF_LIMIT = 12 * 1024 * 1024
 class Config:
     input: Path; output: Path; start: int | None; end: int | None
     pretty: bool; apply: bool; minimum: float; max_pdfs: int; admission_year: int; refresh: bool
+    prioritize_unverified: bool = False
+    priority_max_pdfs: int = 6
 
 
 def args() -> Config:
@@ -45,11 +48,28 @@ def args() -> Config:
     p.add_argument("--apply", action="store_true", help="Apply only explicitly reviewed candidates; rule-generated candidates are never applied.")
     p.add_argument("--min-confidence", type=float, default=.85)
     p.add_argument("--max-pdfs", type=int, default=3)
+    p.add_argument("--prioritize-unverified", action="store_true", help="Collect records with unverified fields first, with a larger PDF budget.")
+    p.add_argument("--priority-max-pdfs", type=int, default=6)
     p.add_argument("--admission-year", type=int, default=target_admission_year())
     a = p.parse_args()
     if (a.start_no and a.start_no < 1) or (a.end_no and a.end_no < 1) or (a.start_no and a.end_no and a.start_no > a.end_no): p.error("invalid record range")
-    if not 0 <= a.min_confidence <= 1 or a.max_pdfs < 0: p.error("invalid confidence or PDF limit")
-    return Config(Path(a.input), Path(a.output), a.start_no, a.end_no, a.pretty, a.apply, a.min_confidence, a.max_pdfs, a.admission_year, a.refresh)
+    if not 0 <= a.min_confidence <= 1 or a.max_pdfs < 0 or a.priority_max_pdfs < 0: p.error("invalid confidence or PDF limit")
+    return Config(Path(a.input), Path(a.output), a.start_no, a.end_no, a.pretty, a.apply, a.min_confidence, a.max_pdfs, a.admission_year, a.refresh, a.prioritize_unverified, a.priority_max_pdfs)
+
+
+def unverified_fields(record: dict[str, Any], year: int) -> list[str]:
+    return [field for field in FIELDS
+            if not verified(record, field, year)
+            or not str(record.get(field) or "").strip()
+            or "未確認" in str(record.get(field) or "")]
+
+
+def review_priority(record: dict[str, Any], year: int) -> tuple[int, int, int]:
+    missing = unverified_fields(record, year)
+    # Missing dates/capacity first, then the largest number of unresolved fields.
+    return (0 if missing else 1,
+            -sum(field in missing for field in ("examDates", "capacity")),
+            -len(missing))
 
 
 def compact(s: str) -> str: return re.sub(r"\s+", " ", s).strip()
@@ -138,9 +158,13 @@ def main() -> int:
     cfg = args(); records = json.loads(cfg.input.read_text(encoding="utf-8"))
     if not isinstance(records, list) or any(not isinstance(r,dict) or any(k not in r for k in REQUIRED) for r in records): raise SystemExit("Invalid school JSON schema")
     targets = records[(cfg.start-1 if cfg.start else 0):(cfg.end if cfg.end else len(records))]; now = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds"); reports=[]; changes=0
+    if cfg.prioritize_unverified:
+        targets = sorted(targets, key=lambda record: review_priority(record, cfg.admission_year))
     for record in targets:
+        missing = unverified_fields(record, cfg.admission_year)
+        pdf_budget = max(cfg.max_pdfs, cfg.priority_max_pdfs) if cfg.prioritize_unverified and missing else cfg.max_pdfs
         url = record.get("infoLink"); item={"id":record.get("id"),"schoolName":record["schoolName"],"category":record["category"],"checkedAt":now}
-        found, fetch = sources(url, cfg.max_pdfs) if url else ([], {"ok":False,"error":"MISSING_URL"})
+        found, fetch = sources(url, pdf_budget) if url else ([], {"ok":False,"error":"MISSING_URL"})
         candidates = [c for source in found for c in extract(*source, record["category"], cfg.admission_year)]
         selected: dict[str,dict[str,Any]] = {}
         for c in candidates:
@@ -151,12 +175,15 @@ def main() -> int:
             for field,c in selected.items():
                 if not c.get("requiresReview", True) and field in UPDATE_FIELDS and c["confidence"] >= cfg.minimum and record.get(field) != c["value"]:
                     applied.append({"field":field,"from":record.get(field),"to":c["value"],"confidence":c["confidence"]}); record[field]=c["value"]; changes += 1
-        item.update(fetch=fetch,candidates=candidates,selected=selected,applied=applied); reports.append(item)
+        item.update(unverifiedFields=missing, priorityReview=bool(cfg.prioritize_unverified and missing),
+                    pdfBudget=pdf_budget, fetch=fetch,candidates=candidates,selected=selected,applied=applied); reports.append(item)
         print(f"[{'OK' if fetch['ok'] else 'ERROR'}] {record['schoolName']}: {len(selected)} candidates, {len(applied)} applied")
-    report_path=cfg.output.parent / "update-candidates.json"; write(report_path,{"generatedAt":now,"targetAdmissionYear":cfg.admission_year,"apply":cfg.apply,"minConfidence":cfg.minimum,"reviewRequired":True,"records":reports})
+    report_path=cfg.output.parent / "update-candidates.json"; write(report_path,{"generatedAt":now,"targetAdmissionYear":cfg.admission_year,"apply":cfg.apply,"minConfidence":cfg.minimum,"reviewRequired":True,"prioritizeUnverified":cfg.prioritize_unverified,"records":reports})
     write(cfg.output.parent / "check-report.json", {"finishedAt":now,"targetAdmissionYear":cfg.admission_year,
         "checked":len(reports),"retrieved":sum(bool(r["fetch"]["ok"]) for r in reports),
         "failed":sum(not bool(r["fetch"]["ok"]) for r in reports),"appliedFields":changes,
+        "priorityRecords":sum(r["priorityReview"] for r in reports),
+        "unverifiedFields":sum(len(r["unverifiedFields"]) for r in reports),
         "note":"取得成功は内容確認を意味しません。更新候補は年度・入試区分の照合が必要です。"})
     if cfg.apply or cfg.refresh:
         data = json.dumps(records,ensure_ascii=False,indent=2 if cfg.pretty else None) + "\n"

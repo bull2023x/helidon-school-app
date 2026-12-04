@@ -59,4 +59,42 @@ class AdmissionYearTest(unittest.TestCase):
             self.assertTrue(report['records'][0]['candidates'])
             self.assertEqual(report['records'][0]['applied'],[])
 
+    def test_priority_collection_targets_missing_facts_without_changing_public_order(self):
+        from copy import deepcopy
+        from validate_admissions import FIELDS
+        fixture=json.loads((Path(__file__).resolve().parents[1]/'data/schools-v2.json').read_text(encoding='utf-8'))[0]
+        complete=deepcopy(fixture)
+        complete.pop('lastRetrievedAt',None)
+        for field in FIELDS:
+            complete[field]='確認済みの内容'
+            complete.setdefault('fieldVerification', {})[field]={
+                'admissionYear':2027, 'sourceUrl':'https://school.example/guide.pdf',
+                'verifiedAt':'2026-12-04T09:00:00+09:00'}
+        dates=deepcopy(complete); dates['id']=2
+        dates['fieldVerification'].pop('examDates')
+        interview=deepcopy(complete); interview['id']=3
+        # Even a stale proof or an explicit 未確認 value must remain a priority.
+        interview['fieldVerification']['interview']['admissionYear']=2026
+        interview['englishQualificationBenefit']='2027年度の公式情報を未確認'
+        records=[complete, interview, dates]
+        with tempfile.TemporaryDirectory() as temp:
+            target=Path(temp)/'data/schools-v2.json';target.parent.mkdir()
+            target.write_text(json.dumps(records,ensure_ascii=False),encoding='utf-8')
+            command=['update_schools','--input',str(target),'--output',str(target),
+                     '--refresh','--admission-year','2027','--prioritize-unverified']
+            with patch.object(sys,'argv',command), patch.object(update_schools,'sources',return_value=([],{'ok':True})) as fetch, contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(update_schools.main(),0)
+            report=json.loads((target.parent/'update-candidates.json').read_text(encoding='utf-8'))
+            self.assertEqual([r['id'] for r in report['records']],[2,3,complete['id']])
+            self.assertEqual([call.args[1] for call in fetch.call_args_list],[6,6,3])
+            self.assertEqual(report['records'][0]['unverifiedFields'],['examDates'])
+            self.assertEqual(report['records'][1]['unverifiedFields'],['interview','englishQualificationBenefit'])
+            actual=json.loads(target.read_text(encoding='utf-8'))
+            for row in actual:
+                row.pop('lastRetrievedAt',None)
+            self.assertEqual(actual,records)
+            summary=json.loads((target.parent/'check-report.json').read_text(encoding='utf-8'))
+            self.assertEqual(summary['priorityRecords'],2)
+            self.assertEqual(summary['unverifiedFields'],3)
+
 if __name__ == '__main__': unittest.main()

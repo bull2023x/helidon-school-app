@@ -54,7 +54,7 @@ jobs:
           python scripts/update_schools.py \
             --input data/schools-v2.json \
             --output data/schools-v2.json \
-            --pretty --refresh
+            --pretty --refresh --prioritize-unverified --priority-max-pdfs 6
 
       - name: Verify collection results and summarize
         if: steps.due.outputs.run_update == 'true'

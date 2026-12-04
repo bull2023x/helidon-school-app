@@ -49,9 +49,10 @@ def main():
             f"- 収集終了：{report.get('finishedAt', '不明')}\n"
             f"- 対象：{checked}/{expected}件\n"
             f"- 取得成功：{retrieved}件／取得失敗：{failed}件\n"
+            f"- 未確認の重点収集：{report.get('priorityRecords', 0)}件／未確認項目：{report.get('unverifiedFields', 0)}項目\n"
             f"- 公開内容への自動適用：{report.get('appliedFields', 0)}項目\n\n"
             "取得成功は入試内容の確認済みを意味しません。変更候補は年度・方式を照合後に反映します。\n"
-            "取得失敗の詳細は data/update-candidates.json に記録します。\n")
+            "未確認項目・優先順と取得失敗の詳細は data/update-candidates.json に記録します。\n")
     print(text)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
