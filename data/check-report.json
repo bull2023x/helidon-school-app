@@ -1,9 +1,11 @@
 {
-  "finishedAt": "2026-11-29T22:45:43+00:00",
+  "finishedAt": "2026-12-07T00:10:53+00:00",
   "targetAdmissionYear": 2027,
   "checked": 110,
   "retrieved": 96,
   "failed": 14,
   "appliedFields": 0,
+  "priorityRecords": 83,
+  "unverifiedFields": 126,
   "note": "取得成功は内容確認を意味しません。更新候補は年度・入試区分の照合が必要です。"
 }
