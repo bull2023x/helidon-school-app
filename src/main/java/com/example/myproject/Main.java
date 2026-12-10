@@ -387,6 +387,7 @@ private static String loginPageHtml(String message) {
             """;
 }
     static void routing(HttpRouting.Builder routing) {
+        FeedbackView.register(routing);
         SchoolRepository repository = new SchoolRepository();
         SchoolV2Repository repositoryV2 = new SchoolV2Repository();
         PageViewStore pageViews = PageViewStore.fromEnvironment();
@@ -618,6 +619,8 @@ private static String loginPageHtml(String message) {
                               <link rel="manifest" href="/school.webmanifest">
                               <link rel="stylesheet" href="/push/push.css">
                               <script src="/push/push.js" defer></script>
+                              <link rel="stylesheet" href="/feedback/feedback.css">
+                              <script src="/feedback/feedback.js" defer></script>
                               <style>
                                 * { box-sizing: border-box; }
                                 body {
@@ -690,6 +693,7 @@ private static String loginPageHtml(String message) {
                             </head>
                             <body>
                               <header class="page-heading"><h2>__ADMISSION_HEADING__</h2>__PUBLIC_ANALYTICS__</header>
+                              __FEEDBACK_FORM__
                               <section class="report-links" aria-label="受験最終レポート" style="background:#fff8e8;border:1px solid #e7d7ad;border-radius:6px;padding:10px;margin:8px 0;">
                                 <strong>2026年度受験（現中１娘）の受験最終レポート２本を公開中（有料）</strong>
                                 <ul style="margin:6px 0 0;padding-left:20px;">
@@ -777,7 +781,8 @@ private static String loginPageHtml(String message) {
                                   </tr>
                                 </thead>
                                 <tbody>
-                            """.replace("__ADMISSION_SUMMARY__", admissionsSummary(schools))
+                            """.replace("__FEEDBACK_FORM__", FeedbackView.render(System.getenv("WEB3FORMS_ACCESS_KEY")))
+                                    .replace("__ADMISSION_SUMMARY__", admissionsSummary(schools))
                                     .replace("__ADMISSION_HEADING__", escapeHtml(admissionsHeading(schools))));
 
                     for (SchoolV2 s : schools) {

@@ -1,0 +1,9 @@
+.feedback-box { padding: 10px; margin: 8px 0; border: 1px solid #bdd1ce; border-radius: 6px; background: #f3f9f8; font-size: 12px; }
+.feedback-box label { display: block; font-weight: bold; margin-bottom: 5px; }
+.feedback-box p { margin: 5px 0; line-height: 1.5; color: #45645f; }
+.feedback-box fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.feedback-box textarea { display: block; width: 100%; max-width: 760px; padding: 7px; font: inherit; resize: vertical; }
+.feedback-box button { margin-top: 6px; padding: 6px 20px; border: 0; border-radius: 4px; color: white; background: #176b68; font: inherit; cursor: pointer; }
+.feedback-box button:disabled { opacity: .55; cursor: default; }
+.feedback-box [aria-invalid="true"] { outline: 2px solid #ae3030; }
+.feedback-box .h-captcha { margin-top: 6px; }

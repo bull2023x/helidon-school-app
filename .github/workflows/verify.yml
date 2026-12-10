@@ -33,4 +33,5 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m unittest discover -s tests -p 'test_*.py' -v
       - run: python scripts/validate_admissions.py
+      - run: node --test tests/feedback-client.test.cjs
       - run: mvn -B -ntp verify
