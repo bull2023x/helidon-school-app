@@ -63,7 +63,9 @@ jobs:
             --pretty --refresh --prioritize-unverified --priority-max-pdfs 6
 
       - name: Check and update Nichinoken returnee results
+        id: nichinoken
         if: steps.due.outputs.run_update == 'true'
+        continue-on-error: true
         run: python scripts/update_nichinoken.py
 
       - name: Preserve Nichinoken check report
@@ -96,3 +98,9 @@ jobs:
           git add data/schools-v2.json data/check-report.json data/update-candidates.json data/nichinoken-*.json src/main/resources/data/schools-v2.json archive/
           git commit -m "Update schools JSON"
           git push
+
+      - name: Report failed Nichinoken check after preserving school updates
+        if: steps.nichinoken.outcome == 'failure'
+        run: |
+          echo '日能研PDFの確認に失敗しました。前回の結果データを保持し、取得失敗レポートを保存しました。' >&2
+          exit 1

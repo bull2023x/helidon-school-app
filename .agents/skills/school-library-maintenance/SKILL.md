@@ -22,6 +22,8 @@ description: Maintain bull2023x/helidon-school-app, including weekly official-sc
 
 `data/nichinoken-check-report.json` とActions Summaryを読む。失敗時はActionsの `nichinoken-weekly-check` artifactも利用できる。`blocked`を成功に見せたり、失敗レポートを編集して予備実行を抑止しない。
 
+2026-12-11のクラウド実行では、日能研公式PDFがGitHub ActionsにHTTP 403を返した（同日のMacからは取得成功）。クラウドでの取得・自動反映が確認できるまでは、運用完了と報告しない。アクセス制限を迂回せず、取得できなければ前回データを保持する。日能研ステップの失敗後も学校公式データの検証・保存と失敗レポートの保存は継続し、ジョブ末尾で失敗を明示する。通常の予備実行で再確認する。
+
 PDFを実際に読んで次を区別する。
 
 - 学校名の類似だけで照合しない。佼成学園と佼成学園女子、実践学園と実践女子、神奈川学園と神奈川大学附属、静岡聖光と聖光学院は別校。帰国結果を英語入試行へ入れない。
