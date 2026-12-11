@@ -64,6 +64,10 @@ public class Main {
 
     private static String admissionsSummary(List<SchoolV2> schools) {
         int year = AdmissionsPolicy.targetYear();
+        String resultsDate = schools.stream().filter(s -> s.admissionResults != null)
+                .map(s -> s.admissionResults.path("sourceUpdatedAt").asText(""))
+                .filter(value -> value.matches("\\d{4}-\\d{2}-\\d{2}"))
+                .max(String::compareTo).orElse("未確認");
         long complete = schools.stream().filter(s -> "日程・人数を確認済み".equals(s.verificationStatusLabel)).count();
         long partial = schools.stream().filter(s -> "一部確認済み".equals(s.verificationStatusLabel)).count();
         return "<section class=\"cohort-info\"><strong>" + year + "年度入学向け（" + (year - 1)
@@ -72,7 +76,7 @@ public class Main {
                 + "件</p><p>対象年度の公式資料で確認できた項目を表示しています。未確認は未公表を意味しません。"
                 + "人数が他方式との共通枠の場合は、その範囲を記載しています。試験日には終了済みの回を含みます。</p>"
                 + "<p>見出しの日付は最終取得・確認日です。入試内容の確認日は各行の資料確認日時をご覧ください。</p>"
-                + "<p>帰国入試結果は日能研資料（2026年12月7日更新）の区分別データです。実質倍率＝受験者数÷合格者数。日能研による補完は学校公式の確認済み情報と区別し、相違点を結果欄に注記しています。グレーの学校行は掲載日程がすべて終了。今後の日程がある学校は終了回の結果だけをグレー表示します。</p></section>";
+                + "<p>帰国入試結果は日能研資料（" + escapeHtml(resultsDate) + "更新）の区分別データです。実質倍率＝受験者数÷合格者数。日能研による補完は学校公式の確認済み情報と区別し、相違点を結果欄に注記しています。グレーの学校行は掲載日程がすべて終了。今後の日程がある学校は終了回の結果だけをグレー表示します。</p></section>";
     }
 
     static String admissionsHeading(List<SchoolV2> schools) {

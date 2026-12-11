@@ -17,11 +17,19 @@ class AdmissionResultsViewTest {
     }
     @Test void actualRatiosUseExamineesNotApplicantsAndKeepSexAndRoundsSeparate() throws Exception {
         var school = school(97);
+        ((ObjectNode)school.admissionResults).set("entries",JSON.readTree("""
+                [
+                  {"roundLabel":"シンガポール現地入試 GLC","examDate":"2026-10-18","examEndDate":"2026-10-18","sex":"男子","examined":7,"passed":0,"sourcePage":1},
+                  {"roundLabel":"シンガポール現地入試 GLC","examDate":"2026-10-18","examEndDate":"2026-10-18","sex":"女子","examined":9,"passed":1,"sourcePage":1},
+                  {"roundLabel":"帰国生①","examDate":"2026-11-23","examEndDate":"2026-11-23","sex":"男子","examined":72,"passed":25,"sourcePage":3},
+                  {"roundLabel":"帰国生①","examDate":"2026-11-23","examEndDate":"2026-11-23","sex":"女子","examined":72,"passed":31,"sourcePage":3}
+                ]
+                """));
         var entries = school.admissionResults.path("entries");
-        assertEquals(4, entries.size());
-        assertNull(AdmissionResultsView.ratio(entries.get(0))); // Singapore male: 7 examinees / 0 pass
+        assertEquals(4,entries.size());
+        assertNull(AdmissionResultsView.ratio(entries.get(0)));
         assertEquals("9.00", AdmissionResultsView.ratio(entries.get(1)));
-        assertEquals("2.88", AdmissionResultsView.ratio(entries.get(2))); // 72/25, not 77/25
+        assertEquals("2.88", AdmissionResultsView.ratio(entries.get(2)));
         String html = AdmissionResultsView.render(school,NOW);
         assertTrue(html.contains("終了済み。実質倍率は2.88倍でした。"));
         assertTrue(html.contains("受験者数：72人／合格者数：25人／合格率：34.7％"));
@@ -39,11 +47,11 @@ class AdmissionResultsViewTest {
         assertTrue(AdmissionResultsView.render(school(7),NOW).contains("実質倍率は未確認です"));
     }
     @Test void noEntrantsOrMissingRatesNeverInventZeroRatioOrNaN() throws Exception {
-        var zero=school(5).admissionResults.path("entries").get(5);
+        var zero=JSON.readTree("{\"examined\":0,\"passed\":0}");
         assertEquals(0,zero.path("examined").asInt());
         assertNull(AdmissionResultsView.ratio(zero));
         assertEquals("算出不可",AdmissionResultsView.rate(zero));
-        var blank=school(43).admissionResults.path("entries").get(1);
+        var blank=JSON.readTree("{\"examined\":6,\"passed\":5,\"reportedPassRate\":null}");
         assertTrue(blank.path("reportedPassRate").isNull());
         assertEquals("83.3％",AdmissionResultsView.rate(blank));
     }
@@ -63,7 +71,7 @@ class AdmissionResultsViewTest {
         String before=WebPushStore.fingerprint(item);
         ((ObjectNode)item.admissionResults).put("verifiedAt","2026-12-12T01:00:00+09:00");
         assertEquals(before,WebPushStore.fingerprint(item));
-        ((ObjectNode)item.admissionResults.path("entries").get(0)).put("passed",1);
+        ((ObjectNode)item.admissionResults.path("entries").get(0)).put("passed", item.admissionResults.path("entries").get(0).path("passed").asInt()+1);
         assertNotEquals(before,WebPushStore.fingerprint(item));
     }
 }

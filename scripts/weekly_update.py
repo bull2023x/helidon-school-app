@@ -25,6 +25,19 @@ def already_collected(report, expected, now):
         return False
 
 
+def already_checked_nichinoken(report, now):
+    try:
+        checked = datetime.fromisoformat(report['checkedAt'])
+        local_now = now.astimezone(JAPAN)
+        week = (local_now - timedelta(days=local_now.weekday())).replace(hour=0,minute=0,second=0,microsecond=0)
+        return (checked.utcoffset() is not None and week <= checked.astimezone(JAPAN) <= local_now
+                and report.get('admissionYear') == local_now.year + (local_now.month >= 4)
+                and report.get('status') in ('unchanged','updated')
+                and bool(report.get('sha256')))
+    except (KeyError,TypeError,ValueError):
+        return False
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("action", choices=("due", "summary"))
@@ -37,9 +50,14 @@ def main():
         report = json.loads(args.report.read_text())
     except (OSError, ValueError):
         report = {}
+    try:
+        nichinoken = json.loads((args.report.parent/'nichinoken-check-report.json').read_text())
+    except (OSError, ValueError):
+        nichinoken = {}
     if args.action == "due":
         force = os.environ.get("FORCE_REFRESH", "false").lower() == "true"
-        due = force or not already_collected(report, expected, datetime.now(JAPAN))
+        due = force or not (already_collected(report, expected, datetime.now(JAPAN))
+                            and already_checked_nichinoken(nichinoken, datetime.now(JAPAN)))
         print("run_update=" + str(due).lower())
         return 0
     checked, retrieved, failed = (report.get(k, 0) for k in ("checked", "retrieved", "failed"))

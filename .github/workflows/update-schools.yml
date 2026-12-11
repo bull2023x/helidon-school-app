@@ -7,6 +7,12 @@ on:
     # Backup: Monday 09:47 JST; skip if this week's collection is complete.
     - cron: '47 0 * * 1'
   workflow_dispatch:
+    inputs:
+      nichinoken_only:
+        description: '日能研PDFだけを確認・更新する（通常の週次実行は両方）'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: write
@@ -31,7 +37,7 @@ jobs:
 
       - name: Skip completed weekly collection
         if: steps.due.outputs.run_update != 'true'
-        run: echo '今週の収集は完了済みのため、予備実行をスキップしました。' >> "$GITHUB_STEP_SUMMARY"
+        run: echo '今週の学校収集・日能研PDF確認は完了済みのため、予備実行をスキップしました。' >> "$GITHUB_STEP_SUMMARY"
 
       - name: Set up Python
         if: steps.due.outputs.run_update == 'true'
@@ -49,15 +55,28 @@ jobs:
         run: python -m unittest discover -s tests -p 'test_*.py' -v
 
       - name: Run updater
-        if: steps.due.outputs.run_update == 'true'
+        if: steps.due.outputs.run_update == 'true' && inputs.nichinoken_only != true
         run: |
           python scripts/update_schools.py \
             --input data/schools-v2.json \
             --output data/schools-v2.json \
             --pretty --refresh --prioritize-unverified --priority-max-pdfs 6
 
-      - name: Verify collection results and summarize
+      - name: Check and update Nichinoken returnee results
         if: steps.due.outputs.run_update == 'true'
+        run: python scripts/update_nichinoken.py
+
+      - name: Preserve Nichinoken check report
+        if: always() && steps.due.outputs.run_update == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: nichinoken-weekly-check
+          path: data/nichinoken-check-report.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Verify collection results and summarize
+        if: steps.due.outputs.run_update == 'true' && inputs.nichinoken_only != true
         run: python scripts/weekly_update.py summary
 
       - name: Validate and synchronize bundled school data
@@ -74,6 +93,6 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/schools-v2.json data/check-report.json data/update-candidates.json src/main/resources/data/schools-v2.json archive/
+          git add data/schools-v2.json data/check-report.json data/update-candidates.json data/nichinoken-*.json src/main/resources/data/schools-v2.json archive/
           git commit -m "Update schools JSON"
           git push
