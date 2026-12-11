@@ -5,6 +5,7 @@ from datetime import datetime
 import json
 from pathlib import Path
 from urllib.parse import urlparse
+from datetime import date
 from admission_rules import target_admission_year
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,6 +36,32 @@ def normalize(records, year):
                 source = urlparse(entry.get('sourceUrl', ''))
                 if source.scheme != 'https' or source.hostname != 'www.yotsuyaotsuka.com':
                     raise ValueError(f"A80 requires an official Yotsuya source: {row['schoolName']}")
+        for reference_name in ('admissionResults', 'referenceFacts'):
+            reference = row.get(reference_name)
+            if reference and reference.get('admissionYear') != year:
+                row.pop(reference_name, None)
+                continue
+            if not reference: continue
+            if (reference.get('publisher') != '日能研' or reference.get('sourceUrl') !=
+                    f'https://www.nichinoken.co.jp/np5/nnk/ngs/pdf/{year}kekka.pdf'):
+                raise ValueError('Result references require the reviewed Nichinoken source')
+            if '帰国' not in row.get('category', ''):
+                raise ValueError('Returnee results cannot be attached to an English/general row')
+            seen = set()
+            for entry in reference.get('entries', []):
+                if entry['schoolId'] != row['id'] or entry['resultId'] in seen:
+                    raise ValueError('Result school mismatch or duplicate result')
+                seen.add(entry['resultId'])
+                counts = [entry.get(f) for f in ('applicants', 'examined', 'passed')]
+                if any(type(n) is not int or n < 0 for n in counts) or not counts[2] <= counts[1] <= counts[0]:
+                    raise ValueError('Invalid result counts')
+                start, end = date.fromisoformat(entry['examDate']), date.fromisoformat(entry['examEndDate'])
+                if start > end or start.year not in (year-1, year) or end.year not in (year-1, year):
+                    raise ValueError('Result date belongs to the wrong cohort')
+                rate = entry.get('reportedPassRate')
+                if rate is not None and (not isinstance(rate, (int, float)) or not 0 <= rate <= 100
+                        or not counts[1] or abs(rate-100*counts[2]/counts[1]) > .051):
+                    raise ValueError('Reported pass rate disagrees with counts')
         for field in FIELDS:
             if not verified(row,field,year): row[field] = f'{year}年度の公式情報を未確認'
         row['targetAdmissionYear'] = year

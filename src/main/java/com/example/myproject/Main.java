@@ -71,14 +71,15 @@ public class Main {
                 + complete + "件／一部確認済み " + partial + "件／未確認 " + (schools.size() - complete - partial)
                 + "件</p><p>対象年度の公式資料で確認できた項目を表示しています。未確認は未公表を意味しません。"
                 + "人数が他方式との共通枠の場合は、その範囲を記載しています。試験日には終了済みの回を含みます。</p>"
-                + "<p>見出しの日付は最終取得・確認日です。入試内容の確認日は各行の資料確認日時をご覧ください。</p></section>";
+                + "<p>見出しの日付は最終取得・確認日です。入試内容の確認日は各行の資料確認日時をご覧ください。</p>"
+                + "<p>帰国入試結果は日能研資料（2026年12月7日更新）の区分別データです。実質倍率＝受験者数÷合格者数。日能研による補完は学校公式の確認済み情報と区別し、相違点を結果欄に注記しています。グレーの学校行は掲載日程がすべて終了。今後の日程がある学校は終了回の結果だけをグレー表示します。</p></section>";
     }
 
     static String admissionsHeading(List<SchoolV2> schools) {
         String base = AdmissionsPolicy.targetYear() + "年度 中学受験 帰国入試＆英語入試情報";
         java.time.OffsetDateTime latest = null;
         for (SchoolV2 school : schools) {
-            for (String timestamp : new String[] {school.verifiedAt, school.lastRetrievedAt}) {
+            for (String timestamp : new String[] {school.verifiedAt, school.lastRetrievedAt, school.admissionResults == null ? null : school.admissionResults.path("verifiedAt").asText(null)}) {
                 if (timestamp == null || timestamp.isBlank()) continue;
                 try {
                     var date = java.time.OffsetDateTime.parse(timestamp);
@@ -657,20 +658,28 @@ private static String loginPageHtml(String message) {
                                   vertical-align: top;
                                   overflow-wrap: anywhere;
                                 }
-                                #schoolTable th:nth-child(1) { width: 2.5%; }
-                                #schoolTable th:nth-child(2) { width: 9%; }
-                                #schoolTable th:nth-child(3) { width: 5.5%; }
-                                #schoolTable th:nth-child(4) { width: 7%; }
-                                #schoolTable th:nth-child(5) { width: 8%; }
-                                #schoolTable th:nth-child(6) { width: 10%; }
-                                #schoolTable th:nth-child(7) { width: 12%; }
-                                #schoolTable th:nth-child(8) { width: 7%; }
-                                #schoolTable th:nth-child(9) { width: 8%; }
-                                #schoolTable th:nth-child(10) { width: 15%; }
-                                #schoolTable th:nth-child(11) { width: 6%; }
-                                #schoolTable th:nth-child(12) { width: 6%; }
-                                #schoolTable th:nth-child(13) { width: 4%; }
-                                #schoolTable td:nth-child(13) { font-size: 10px; }
+                                #schoolTable th:nth-child(1) { width: 2%; }
+                                #schoolTable th:nth-child(2) { width: 8%; }
+                                #schoolTable th:nth-child(3) { width: 5%; }
+                                #schoolTable th:nth-child(4) { width: 6%; }
+                                #schoolTable th:nth-child(5) { width: 7%; }
+                                #schoolTable th:nth-child(6) { width: 18%; }
+                                #schoolTable th:nth-child(7) { width: 8%; }
+                                #schoolTable th:nth-child(8) { width: 9%; }
+                                #schoolTable th:nth-child(9) { width: 5%; }
+                                #schoolTable th:nth-child(10) { width: 6%; }
+                                #schoolTable th:nth-child(11) { width: 12%; }
+                                #schoolTable th:nth-child(12) { width: 5%; }
+                                #schoolTable th:nth-child(13) { width: 5%; }
+                                #schoolTable th:nth-child(14) { width: 4%; }
+                                #schoolTable td:nth-child(14) { font-size: 10px; }
+                                #schoolTable tr.admissions-ended > td { background: #e9e9e9; color: #555; }
+                                .result-round { padding: 5px; margin: 4px 0; border: 1px solid #c5cccc; line-height: 1.5; }
+                                .result-round-ended { background: #ededed; color: #444; }
+                                .result-ended { border: 1px solid #bd2020; color: #b00000; background: #fffafa; padding: 4px; margin: 4px 0; font-weight: bold; }
+                                .result-details > summary { cursor: pointer; border: 1px solid #bd2020; color: #b00000; padding: 4px; font-weight: bold; }
+                                .reference-note { color: #794600; background: #fff8e8; padding: 4px; font-size: 10px; line-height: 1.5; }
+                                .ended-schedule { font-weight: bold; }
                                 th { background-color: #edf1f3; cursor: pointer; user-select: none; position: sticky; top: 0; }
                                 tr:nth-child(even) { background-color: #fafafa; }
                                 th.sort-asc::after { content: " ▲"; font-size: 9px; }
@@ -745,10 +754,11 @@ private static String loginPageHtml(String message) {
                                     </th>
                                     <th onclick="sortTable(3, false)">募集人数</th>
                                     <th onclick="sortTable(4, false)">試験日</th>
-                                    <th onclick="sortTable(5, false)">試験科目</th>
-                                    <th onclick="sortTable(6, false)">試験科目特記</th>
-                                    <th onclick="sortTable(7, false)">面接有無</th>
-                                    <th onclick="sortTable(8, false)">英語資格優遇</th>
+                                    <th>帰国入試の結果（日能研）</th>
+                                    <th onclick="sortTable(6, false)">試験科目</th>
+                                    <th onclick="sortTable(7, false)">試験科目特記</th>
+                                    <th onclick="sortTable(8, false)">面接有無</th>
+                                    <th onclick="sortTable(9, false)">英語資格優遇</th>
                                     <th class="category-header" aria-sort="none">
                                       <details class="category-menu" id="deviationMenu">
                                         <summary>備考（４科目受験の場合の四谷大塚偏差値を参考に併記）</summary>
@@ -775,9 +785,9 @@ private static String loginPageHtml(String message) {
                                         </div>
                                       </details>
                                     </th>
-                                    <th onclick="sortTable(10, false)">学校リンク・出典</th>
-                                    <th onclick="sortTable(11, false)">公式資料の確認状況</th>
-                                    <th onclick="sortTable(12, false)">資料確認日時</th>
+                                    <th onclick="sortTable(11, false)">学校リンク・出典</th>
+                                    <th onclick="sortTable(12, false)">公式資料の確認状況</th>
+                                    <th onclick="sortTable(13, false)">資料確認日時</th>
                                   </tr>
                                 </thead>
                                 <tbody>
@@ -786,13 +796,14 @@ private static String loginPageHtml(String message) {
                                     .replace("__ADMISSION_HEADING__", escapeHtml(admissionsHeading(schools))));
 
                     for (SchoolV2 s : schools) {
-                        html.append("<tr id=\"school-").append(s.id).append("\" data-deviation-values=\"").append(schoolDeviationValues(s)).append("\">")
+                        html.append("<tr id=\"school-").append(s.id).append("\" class=\"").append(AdmissionResultsView.allEnded(s, AdmissionResultsView.today()) ? "admissions-ended" : "").append("\" data-deviation-values=\"").append(schoolDeviationValues(s)).append("\">")
                                 .append("<td>").append(s.id).append("</td>")
                                 .append("<td>").append(escapeHtml(s.schoolName)).append("</td>")
                                 .append("<td>").append(escapeHtml(s.category != null && s.category.contains("帰国")
                                         ? "帰国" : s.category != null && s.category.contains("英語") ? "英語" : s.category)).append("</td>")
-                                .append("<td>").append(escapeHtml(s.capacity)).append("</td>")
+                                .append("<td>").append(AdmissionResultsView.supplementalCapacity(s)).append("</td>")
                                 .append("<td>").append(escapeHtml(formatDateForDisplay(s.examDates))).append("</td>")
+                                .append("<td>").append(AdmissionResultsView.render(s, AdmissionResultsView.today())).append("</td>")
                                 .append("<td>").append(escapeHtml(s.subjects)).append("</td>")
                                 .append("<td>").append(escapeHtml(s.alternateSubjects)).append("</td>")
                                 .append("<td>").append(escapeHtml(s.interview)).append("</td>")

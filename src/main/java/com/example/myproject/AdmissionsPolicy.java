@@ -45,6 +45,11 @@ public final class AdmissionsPolicy {
                 proofs.remove(field);
             }
         }
+        if (java.util.Objects.equals(incoming.schoolName, existing.schoolName)
+                && java.util.Objects.equals(incoming.category, existing.category)) {
+            if (incoming.admissionResults == null) incoming.admissionResults = existing.admissionResults;
+            if (incoming.referenceFacts == null) incoming.referenceFacts = existing.referenceFacts;
+        }
         incoming.fieldVerification = proofs;
         if (incoming.admissionYear == null) incoming.admissionYear = existing.admissionYear;
         if (incoming.verifiedAt == null) incoming.verifiedAt = existing.verifiedAt;
@@ -65,6 +70,8 @@ public final class AdmissionsPolicy {
         if (result.deviationReference != null && result.deviationReference.path("admissionYear").asInt() != year) {
             result.deviationReference = null;
         }
+        if (result.admissionResults != null && result.admissionResults.path("admissionYear").asInt() != year) result.admissionResults = null;
+        if (result.referenceFacts != null && result.referenceFacts.path("admissionYear").asInt() != year) result.referenceFacts = null;
         result.targetAdmissionYear = year;
         result.verificationStatusLabel = verified(source,"examDates",year) && verified(source,"capacity",year)
                 ? "日程・人数を確認済み" : count > 0 ? "一部確認済み" : "未確認";

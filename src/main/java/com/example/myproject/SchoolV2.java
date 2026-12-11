@@ -27,6 +27,8 @@ public class SchoolV2 {
     public Map<String, JsonNode> fieldVerification = Map.of();
     public List<JsonNode> admissionsSources = List.of();
     public JsonNode deviationReference;
+    public JsonNode admissionResults;
+    public JsonNode referenceFacts;
 
     public SchoolV2() {
         // Jackson 用
