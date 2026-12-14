@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:50:19+00:00",
+  "generatedAt": "2026-12-14T14:55:33+00:00",
   "targetAdmissionYear": 2027,
   "apply": false,
   "minConfidence": 0.85,
@@ -10,7 +10,7 @@
       "id": 17,
       "schoolName": "國學院大學久我山中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "capacity",
         "examDates",
@@ -73,7 +73,7 @@
       "id": 49,
       "schoolName": "東京大学教育学部附属中等教育学校",
       "category": "入試区分未確認",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "capacity",
         "examDates",
@@ -121,7 +121,7 @@
       "id": 92,
       "schoolName": "金沢大学附属中学校",
       "category": "入試区分未確認",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "capacity",
         "examDates",
@@ -137,7 +137,7 @@
         "url": "https://partner.ed.kanazawa-u.ac.jp/futyu/info/admissioninfo/entry-11659.html",
         "ok": false,
         "sources": [],
-        "error": "ConnectTimeout: HTTPSConnectionPool(host='partner.ed.kanazawa-u.ac.jp', port=443): Max retries exceeded with url: /futyu/info/admissioninfo/entry-11659.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='partner.ed.kanazawa-u.ac.jp', port=443) at 0x7f2c5e1edd30>, 'Connection to partner.ed.kanazawa-u.ac.jp timed out. (connect timeout=10)'))"
+        "error": "ConnectTimeout: HTTPSConnectionPool(host='partner.ed.kanazawa-u.ac.jp', port=443): Max retries exceeded with url: /futyu/info/admissioninfo/entry-11659.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='partner.ed.kanazawa-u.ac.jp', port=443) at 0x7cccabe6a270>, 'Connection to partner.ed.kanazawa-u.ac.jp timed out. (connect timeout=10)'))"
       },
       "candidates": [],
       "selected": {},
@@ -147,7 +147,7 @@
       "id": 4,
       "schoolName": "サレジアン国際学園世田谷中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "capacity",
         "englishQualificationBenefit"
@@ -158,7 +158,7 @@
         "url": "https://salesian-setagaya.ed.jp/wp-content/uploads/salesiansetagayabosyu2027_web-1009koshin.pdf",
         "ok": false,
         "sources": [],
-        "error": "ConnectTimeout: HTTPSConnectionPool(host='salesian-setagaya.ed.jp', port=443): Max retries exceeded with url: /wp-content/uploads/salesiansetagayabosyu2027_web-1009koshin.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='salesian-setagaya.ed.jp', port=443) at 0x7f2c5e1ee6f0>, 'Connection to salesian-setagaya.ed.jp timed out. (connect timeout=10)'))"
+        "error": "ConnectTimeout: HTTPSConnectionPool(host='salesian-setagaya.ed.jp', port=443): Max retries exceeded with url: /wp-content/uploads/salesiansetagayabosyu2027_web-1009koshin.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='salesian-setagaya.ed.jp', port=443) at 0x7cccabe68e30>, 'Connection to salesian-setagaya.ed.jp timed out. (connect timeout=10)'))"
       },
       "candidates": [],
       "selected": {},
@@ -168,7 +168,7 @@
       "id": 9,
       "schoolName": "三輪田学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "capacity",
         "englishQualificationBenefit"
@@ -196,7 +196,7 @@
       "id": 14,
       "schoolName": "千代田中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "capacity",
         "interview"
@@ -224,7 +224,7 @@
       "id": 18,
       "schoolName": "埼玉栄中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "capacity",
         "englishQualificationBenefit"
@@ -334,7 +334,7 @@
       "id": 57,
       "schoolName": "東京都立立川国際中等教育学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "capacity",
         "englishQualificationBenefit"
@@ -404,7 +404,7 @@
       "id": 91,
       "schoolName": "都立立川国際中等教育学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "capacity",
         "englishQualificationBenefit"
@@ -474,7 +474,7 @@
       "id": 95,
       "schoolName": "開智中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "capacity",
         "englishQualificationBenefit"
@@ -584,7 +584,7 @@
       "id": 96,
       "schoolName": "開智所沢中等教育学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "capacity",
         "englishQualificationBenefit"
@@ -694,7 +694,7 @@
       "id": 101,
       "schoolName": "関西学院千里国際中等部",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "capacity",
         "englishQualificationBenefit"
@@ -722,7 +722,7 @@
       "id": 5,
       "schoolName": "サレジアン国際学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "capacity"
       ],
@@ -749,7 +749,7 @@
       "id": 34,
       "schoolName": "広尾学園小石川中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "capacity"
       ],
@@ -776,7 +776,7 @@
       "id": 21,
       "schoolName": "大妻中野中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -804,7 +804,7 @@
       "id": 27,
       "schoolName": "山手学院中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -894,7 +894,7 @@
       "id": 30,
       "schoolName": "市川中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -922,7 +922,7 @@
       "id": 36,
       "schoolName": "慶應義塾湘南藤沢中等部",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -950,7 +950,7 @@
       "id": 38,
       "schoolName": "攻玉社中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -978,7 +978,7 @@
       "id": 40,
       "schoolName": "文化学園大学杉並中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1068,7 +1068,7 @@
       "id": 53,
       "schoolName": "東京都市大学付属中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1158,7 +1158,7 @@
       "id": 54,
       "schoolName": "東京都市大学付属中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1208,7 +1208,7 @@
       "id": 58,
       "schoolName": "東邦大学付属東邦中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1278,7 +1278,7 @@
       "id": 63,
       "schoolName": "横浜雙葉中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1348,7 +1348,7 @@
       "id": 71,
       "schoolName": "湘南白百合学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1376,7 +1376,7 @@
       "id": 75,
       "schoolName": "白百合学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1466,7 +1466,7 @@
       "id": 80,
       "schoolName": "聖光学院中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1488,7 +1488,7 @@
       "id": 84,
       "schoolName": "芝浦工業大学附属中学高等学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1588,7 +1588,7 @@
       "id": 88,
       "schoolName": "逗子開成中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1678,7 +1678,7 @@
       "id": 103,
       "schoolName": "青稜中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1706,7 +1706,7 @@
       "id": 11,
       "schoolName": "公文国際学園中等部",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -1800,7 +1800,7 @@
       "id": 12,
       "schoolName": "共立女子中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -1827,7 +1827,7 @@
       "id": 13,
       "schoolName": "千代田中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -1854,7 +1854,7 @@
       "id": 15,
       "schoolName": "同志社国際中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -1923,7 +1923,7 @@
       "id": 16,
       "schoolName": "品川女子学院",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -1943,7 +1943,7 @@
       "id": 19,
       "schoolName": "大妻中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2042,7 +2042,7 @@
       "id": 20,
       "schoolName": "大妻中野中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2069,7 +2069,7 @@
       "id": 22,
       "schoolName": "大宮国際中等教育学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2096,7 +2096,7 @@
       "id": 23,
       "schoolName": "学習院中等科",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2123,7 +2123,7 @@
       "id": 25,
       "schoolName": "実践女子学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2192,7 +2192,7 @@
       "id": 29,
       "schoolName": "工学院大学附属中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2321,7 +2321,7 @@
       "id": 31,
       "schoolName": "帝京中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2348,7 +2348,7 @@
       "id": 33,
       "schoolName": "広尾学園中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2375,7 +2375,7 @@
       "id": 37,
       "schoolName": "成蹊中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2444,7 +2444,7 @@
       "id": 41,
       "schoolName": "日本大学中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -2471,7 +2471,7 @@
       "id": 42,
       "schoolName": "早稲田佐賀中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2540,7 +2540,7 @@
       "id": 45,
       "schoolName": "昭和女子大学附属中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -2629,7 +2629,7 @@
       "id": 47,
       "schoolName": "昭和学院秀英中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2656,7 +2656,7 @@
       "id": 48,
       "schoolName": "暁星中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2666,7 +2666,7 @@
         "url": "https://www.gyosei-h.ed.jp/images/uploads/returning_r9.pdf",
         "ok": false,
         "sources": [],
-        "error": "ConnectTimeout: HTTPSConnectionPool(host='www.gyosei-h.ed.jp', port=443): Max retries exceeded with url: /images/uploads/returning_r9.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gyosei-h.ed.jp', port=443) at 0x7f2c5de68200>, 'Connection to www.gyosei-h.ed.jp timed out. (connect timeout=10)'))"
+        "error": "ConnectTimeout: HTTPSConnectionPool(host='www.gyosei-h.ed.jp', port=443): Max retries exceeded with url: /images/uploads/returning_r9.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gyosei-h.ed.jp', port=443) at 0x7cccaa6fbf80>, 'Connection to www.gyosei-h.ed.jp timed out. (connect timeout=10)'))"
       },
       "candidates": [],
       "selected": {},
@@ -2676,7 +2676,7 @@
       "id": 50,
       "schoolName": "東京女学館中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -2765,7 +2765,7 @@
       "id": 51,
       "schoolName": "東京女学館中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -2874,7 +2874,7 @@
       "id": 52,
       "schoolName": "東京学芸大学附属国際中等教育学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2943,7 +2943,7 @@
       "id": 55,
       "schoolName": "東京都市大学等々力中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2970,7 +2970,7 @@
       "id": 56,
       "schoolName": "東京都立白鷗高等学校附属中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3019,7 +3019,7 @@
       "id": 59,
       "schoolName": "栄東中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3068,7 +3068,7 @@
       "id": 62,
       "schoolName": "桐蔭学園中等教育学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -3157,7 +3157,7 @@
       "id": 64,
       "schoolName": "江戸川女子中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3184,7 +3184,7 @@
       "id": 65,
       "schoolName": "洗足学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3293,7 +3293,7 @@
       "id": 66,
       "schoolName": "浦和実業学園中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3311,7 +3311,7 @@
       "id": 67,
       "schoolName": "海城中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3420,7 +3420,7 @@
       "id": 68,
       "schoolName": "清泉女学院中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3529,7 +3529,7 @@
       "id": 69,
       "schoolName": "渋谷教育学園幕張中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3618,7 +3618,7 @@
       "id": 70,
       "schoolName": "渋谷教育学園渋谷中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3687,7 +3687,7 @@
       "id": 72,
       "schoolName": "玉川学園中学部",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3786,7 +3786,7 @@
       "id": 74,
       "schoolName": "田園調布学園中等部",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3885,7 +3885,7 @@
       "id": 77,
       "schoolName": "神奈川大学附属中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -3912,7 +3912,7 @@
       "id": 78,
       "schoolName": "立命館宇治中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4021,7 +4021,7 @@
       "id": 79,
       "schoolName": "立教池袋中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4110,7 +4110,7 @@
       "id": 81,
       "schoolName": "芝国際中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4137,7 +4137,7 @@
       "id": 82,
       "schoolName": "芝国際中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4164,7 +4164,7 @@
       "id": 83,
       "schoolName": "芝浦工業大学附属中学高等学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4253,7 +4253,7 @@
       "id": 93,
       "schoolName": "鎌倉女学院中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4280,7 +4280,7 @@
       "id": 94,
       "schoolName": "鎌倉女学院中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4349,7 +4349,7 @@
       "id": 97,
       "schoolName": "開智日本橋学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4376,7 +4376,7 @@
       "id": 99,
       "schoolName": "開智望中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4485,7 +4485,7 @@
       "id": 100,
       "schoolName": "関東学院中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -4554,7 +4554,7 @@
       "id": 102,
       "schoolName": "青山学院横浜英和中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4581,7 +4581,7 @@
       "id": 104,
       "schoolName": "順天中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4608,7 +4608,7 @@
       "id": 105,
       "schoolName": "順天中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4635,7 +4635,7 @@
       "id": 106,
       "schoolName": "頌栄女子学院中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4729,7 +4729,7 @@
       "id": 107,
       "schoolName": "頌栄女子学院中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -4838,7 +4838,7 @@
       "id": 108,
       "schoolName": "駒込中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4865,7 +4865,7 @@
       "id": 110,
       "schoolName": "麗澤中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -4944,7 +4944,7 @@
       "id": 1,
       "schoolName": "かえつ有明中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -4991,7 +4991,7 @@
       "id": 2,
       "schoolName": "かえつ有明中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5038,7 +5038,7 @@
       "id": 3,
       "schoolName": "カリタス女子中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5125,7 +5125,7 @@
       "id": 6,
       "schoolName": "ドルトン東京学園中等部",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5133,7 +5133,7 @@
         "url": "https://www.daltontokyo.ed.jp/wp/wp-content/themes/dalton/assets/PDF/2027dalton_Radmission.pdf",
         "ok": false,
         "sources": [],
-        "error": "ConnectTimeout: HTTPSConnectionPool(host='www.daltontokyo.ed.jp', port=443): Max retries exceeded with url: /wp/wp-content/themes/dalton/assets/PDF/2027dalton_Radmission.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.daltontokyo.ed.jp', port=443) at 0x7f2c5e4db560>, 'Connection to www.daltontokyo.ed.jp timed out. (connect timeout=10)'))"
+        "error": "ConnectTimeout: HTTPSConnectionPool(host='www.daltontokyo.ed.jp', port=443): Max retries exceeded with url: /wp/wp-content/themes/dalton/assets/PDF/2027dalton_Radmission.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.daltontokyo.ed.jp', port=443) at 0x7cccac3d8200>, 'Connection to www.daltontokyo.ed.jp timed out. (connect timeout=10)'))"
       },
       "candidates": [],
       "selected": {},
@@ -5143,7 +5143,7 @@
       "id": 7,
       "schoolName": "三田国際科学学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5250,7 +5250,7 @@
       "id": 8,
       "schoolName": "三田国際科学学園中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5377,7 +5377,7 @@
       "id": 10,
       "schoolName": "佼成学園女子中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5402,7 +5402,7 @@
       "id": 24,
       "schoolName": "宝仙学園中学校 理数インター",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5427,7 +5427,7 @@
       "id": 26,
       "schoolName": "富士見丘中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5534,7 +5534,7 @@
       "id": 28,
       "schoolName": "山脇学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5601,7 +5601,7 @@
       "id": 32,
       "schoolName": "広尾学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5626,7 +5626,7 @@
       "id": 35,
       "schoolName": "広尾学園小石川中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5651,7 +5651,7 @@
       "id": 39,
       "schoolName": "文化学園大学杉並中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5738,7 +5738,7 @@
       "id": 43,
       "schoolName": "明星 Institution 中等教育部",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5754,7 +5754,7 @@
       "id": 44,
       "schoolName": "昭和女子大学附属中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5841,7 +5841,7 @@
       "id": 46,
       "schoolName": "昭和学院中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5866,7 +5866,7 @@
       "id": 60,
       "schoolName": "桐光学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5884,7 +5884,7 @@
       "id": 61,
       "schoolName": "桐光学園中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5902,7 +5902,7 @@
       "id": 73,
       "schoolName": "玉川学園中学部",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5999,7 +5999,7 @@
       "id": 76,
       "schoolName": "目白研心中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -6106,7 +6106,7 @@
       "id": 85,
       "schoolName": "茗溪学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -6153,7 +6153,7 @@
       "id": 86,
       "schoolName": "西大和学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -6178,7 +6178,7 @@
       "id": 87,
       "schoolName": "西武学園文理中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -6280,7 +6280,7 @@
       "id": 89,
       "schoolName": "郁文館中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -6298,7 +6298,7 @@
       "id": 90,
       "schoolName": "郁文館中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -6316,7 +6316,7 @@
       "id": 98,
       "schoolName": "開智日本橋学園中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -6341,7 +6341,7 @@
       "id": 109,
       "schoolName": "駒込中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-14T07:50:19+00:00",
+      "checkedAt": "2026-12-14T14:55:33+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
