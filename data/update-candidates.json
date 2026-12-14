@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T00:10:53+00:00",
+  "generatedAt": "2026-12-14T07:50:19+00:00",
   "targetAdmissionYear": 2027,
   "apply": false,
   "minConfidence": 0.85,
@@ -10,7 +10,7 @@
       "id": 17,
       "schoolName": "國學院大學久我山中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "capacity",
         "examDates",
@@ -73,7 +73,7 @@
       "id": 49,
       "schoolName": "東京大学教育学部附属中等教育学校",
       "category": "入試区分未確認",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "capacity",
         "examDates",
@@ -92,7 +92,7 @@
           {
             "url": "https://www.hs.p.u-tokyo.ac.jp/forentrance/guideline-2",
             "kind": "html",
-            "characters": 1737
+            "characters": 1730
           },
           {
             "url": "https://www.hs.p.u-tokyo.ac.jp/wp-content/uploads/2026/09/2026suisen_yoko.pdf",
@@ -121,7 +121,7 @@
       "id": 92,
       "schoolName": "金沢大学附属中学校",
       "category": "入試区分未確認",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "capacity",
         "examDates",
@@ -137,7 +137,7 @@
         "url": "https://partner.ed.kanazawa-u.ac.jp/futyu/info/admissioninfo/entry-11659.html",
         "ok": false,
         "sources": [],
-        "error": "ConnectTimeout: HTTPSConnectionPool(host='partner.ed.kanazawa-u.ac.jp', port=443): Max retries exceeded with url: /futyu/info/admissioninfo/entry-11659.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='partner.ed.kanazawa-u.ac.jp', port=443) at 0x7e1b094cc7a0>, 'Connection to partner.ed.kanazawa-u.ac.jp timed out. (connect timeout=10)'))"
+        "error": "ConnectTimeout: HTTPSConnectionPool(host='partner.ed.kanazawa-u.ac.jp', port=443): Max retries exceeded with url: /futyu/info/admissioninfo/entry-11659.html (Caused by ConnectTimeoutError(<HTTPSConnection(host='partner.ed.kanazawa-u.ac.jp', port=443) at 0x7f2c5e1edd30>, 'Connection to partner.ed.kanazawa-u.ac.jp timed out. (connect timeout=10)'))"
       },
       "candidates": [],
       "selected": {},
@@ -147,7 +147,7 @@
       "id": 4,
       "schoolName": "サレジアン国際学園世田谷中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "capacity",
         "englishQualificationBenefit"
@@ -156,128 +156,19 @@
       "pdfBudget": 6,
       "fetch": {
         "url": "https://salesian-setagaya.ed.jp/wp-content/uploads/salesiansetagayabosyu2027_web-1009koshin.pdf",
-        "ok": true,
-        "sources": [
-          {
-            "url": "https://salesian-setagaya.ed.jp/wp-content/uploads/salesiansetagayabosyu2027_web-1009koshin.pdf",
-            "kind": "pdf",
-            "characters": 8500
-          }
-        ],
-        "error": null,
-        "statusCode": 200
+        "ok": false,
+        "sources": [],
+        "error": "ConnectTimeout: HTTPSConnectionPool(host='salesian-setagaya.ed.jp', port=443): Max retries exceeded with url: /wp-content/uploads/salesiansetagayabosyu2027_web-1009koshin.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='salesian-setagaya.ed.jp', port=443) at 0x7f2c5e1ee6f0>, 'Connection to salesian-setagaya.ed.jp timed out. (connect timeout=10)'))"
       },
-      "candidates": [
-        {
-          "field": "examDates",
-          "value": "11月21日（土） 12月12日（土） 事前登録 ※１ 11月９日（月）16：00まで 11月30日（月）16：00まで ホームページ上にある事前登録フォームより申し込みが必要です",
-          "confidence": 0.9,
-          "sourceUrl": "https://salesian-setagaya.ed.jp/wp-content/uploads/salesiansetagayabosyu2027_web-1009koshin.pdf",
-          "sourceType": "pdf",
-          "excerpt": "どもであること。 ＊\u0007日本国籍を有する者で、海外に所在する機関、事業所への勤務または海外での研究・研修を行うことを目的として日本を出 国し、海外に在留していた者または、現在なお在留している者。 区分 第１回 帰国生入試 第２回 帰国生入試 試験日 11月21日（土） 12月12日（土） 事前登録 ※１ 11月９日（月）16：00まで 11月30日（月）16：00まで ホームページ上にある事前登録フォームより申し込みが必要です。p.3参照 出願条件に該当している場合は、メールにて出願までの手順などをご案内いたします。 出願資格 確認提出書類 ①海外の学校に在学中の成績表のコピー（直近のもの） ②Education\u0007History（指定書式あり） ③海外在留証明書",
-          "admissionYear": 2027,
-          "requiresReview": true
-        },
-        {
-          "field": "capacity",
-          "value": "男女合わせて90名（EDGE40名 MEDICO20名 VISTA30名） 出願資格 2027年（令和９年）３月に小学校６年の教育課程の修了見込みの者で、2014年４月２日～2015年４月１日に生まれ",
-          "confidence": 0.9,
-          "sourceUrl": "https://salesian-setagaya.ed.jp/wp-content/uploads/salesiansetagayabosyu2027_web-1009koshin.pdf",
-          "sourceType": "pdf",
-          "excerpt": "の急変により学業の継続に支障をきたした場合には、審査の上、授業料等の軽減制度を利用できます。 30,000円 ※2027年度より30,000円に変更となりました。 2 2027年度 サレジアン国際学園世田谷中学校【一般入試】 生徒募集要項 募集定員 男女合わせて90名（EDGE40名 MEDICO20名 VISTA30名） 出願資格 2027年（令和９年）３月に小学校６年の教育課程の修了見込みの者で、2014年４月２日～2015年４月１日に生まれた者。 区分 第１回 第２回 第３回 （特待生）※４ 第４回 MEDICO（特待生）※４ 第５回 試験日 ２月１日（月） ２月２日（火） ２月３日（水） ２月５日（金） 午前 午後 午後 午前 午前 集合時刻 ８：30 15：15 15：1",
-          "admissionYear": 2027,
-          "requiresReview": true
-        },
-        {
-          "field": "subjects",
-          "value": "英語\u0007筆記（50分／100点） 英語\u0007エッセイ（30分／50点） 面接\u0007英語と日本語10分程度（受験生のみ） ＊面接は帰国生入試・２月一般入試を通して初回の１回のみとなります",
-          "confidence": 0.9,
-          "sourceUrl": "https://salesian-setagaya.ed.jp/wp-content/uploads/salesiansetagayabosyu2027_web-1009koshin.pdf",
-          "sourceType": "pdf",
-          "excerpt": "認フォームより受験者情報を 必ず登録してください。 ※\u0007１ \u0007登録内容が出願条件に該当している、していないに関わらず、10日以内に登録いただいた連絡先にご返信させていただきます。\u0007 \u0007 指定書式は該当者のみに添付ファイルにてお送りします。 選考方法 英語\u0007筆記（50分／100点） 英語\u0007エッセイ（30分／50点） 面接\u0007英語と日本語10分程度（受験生のみ） ＊面接は帰国生入試・２月一般入試を通して初回の１回のみとなります。 筆記優遇措置 英語筆記試験のスコアに10点加点 ①実用英語技能検定® ２級\u0007\u0007 ②TOEFL\u0007iBT®3.0（従来スコア44）以上 ③TOEFL\u0007Junior®740点以上\u0007 ④IELTS™\u00074.0以上 英語筆記試験のスコアを100点に",
-          "admissionYear": 2027,
-          "requiresReview": true
-        },
-        {
-          "field": "interview",
-          "value": "面接\u0007英語と日本語 \u0007\u0007\u0007（受験生のみ）\u0007 ※２\u0007英語筆記優遇措置あり",
-          "confidence": 0.88,
-          "sourceUrl": "https://salesian-setagaya.ed.jp/wp-content/uploads/salesiansetagayabosyu2027_web-1009koshin.pdf",
-          "sourceType": "pdf",
-          "excerpt": "数 理科・社会 ４科 \u0007国語・算数 理科・社会 ４科 \u0007国語・算数 理科・社会 ４科 \u0007国語・算数 理科・社会 MEDICO ※１ ２科 算数・理科 VISTA （旧インターナショナルクラス） 国際生・一般生 英語\u0007筆記・英語\u0007エッセイ\u0007 面接\u0007英語と日本語 \u0007\u0007\u0007（受験生のみ）\u0007 ※２\u0007英語筆記優遇措置あり 英語\u0007筆記・英語\u0007エッセイ\u0007 面接\u0007英語と日本語 \u0007\u0007\u0007（受験生のみ）\u0007 ※３\u0007英語筆記優遇措置なし 英語\u0007筆記・英語\u0007エッセイ\u0007 面接\u0007英語と日本語 \u0007\u0007\u0007（受験生のみ）\u0007 ※２\u0007英語筆記優遇措置あり 筆記優遇措置 英語筆記試験のスコア",
-          "admissionYear": 2027,
-          "requiresReview": true
-        },
-        {
-          "field": "englishQualificationBenefit",
-          "value": "TOEFL\u0007iBT®3.0（従来スコア44）以上 ③TOEFL\u0007Junior®740点以上\u0007 ④IELTS™\u00074.0以上 英語筆記試験のスコアを100点に換算（筆記試験免除） ①実用英語技能検定®準１級以上\u0007 ②TOEFL\u0007iBT®4.0（従来スコア72）以上 ③TOEFL\u0007Junior®860点以上\u0007\u0007 ④IELTS™\u00075.5以上 証明書 ①\u0007実用英語技能検定®（CB",
-          "confidence": 0.88,
-          "sourceUrl": "https://salesian-setagaya.ed.jp/wp-content/uploads/salesiansetagayabosyu2027_web-1009koshin.pdf",
-          "sourceType": "pdf",
-          "excerpt": "100点） 英語\u0007エッセイ（30分／50点） 面接\u0007英語と日本語10分程度（受験生のみ） ＊面接は帰国生入試・２月一般入試を通して初回の１回のみとなります。 筆記優遇措置 英語筆記試験のスコアに10点加点 ①実用英語技能検定® ２級\u0007\u0007 ②TOEFL\u0007iBT®3.0（従来スコア44）以上 ③TOEFL\u0007Junior®740点以上\u0007 ④IELTS™\u00074.0以上 英語筆記試験のスコアを100点に換算（筆記試験免除） ①実用英語技能検定®準１級以上\u0007 ②TOEFL\u0007iBT®4.0（従来スコア72）以上 ③TOEFL\u0007Junior®860点以上\u0007\u0007 ④IELTS™\u00075.5以上 証明書 ①\u0007実用英語技能検定®（CBT、S-CBT可）『合格証明書』『デジタル証明書』合格証明書プレビュー画面を 印刷したものも可 ②TOEFL\u0007iBT®（Test\u0007Date\u0007スコアのみ）『Test\u0007Taker\u0007Score\u0007Report』 ③TOEFL\u0007Junior®（Sta",
-          "admissionYear": 2027,
-          "requiresReview": true
-        }
-      ],
-      "selected": {
-        "examDates": {
-          "field": "examDates",
-          "value": "11月21日（土） 12月12日（土） 事前登録 ※１ 11月９日（月）16：00まで 11月30日（月）16：00まで ホームページ上にある事前登録フォームより申し込みが必要です",
-          "confidence": 0.9,
-          "sourceUrl": "https://salesian-setagaya.ed.jp/wp-content/uploads/salesiansetagayabosyu2027_web-1009koshin.pdf",
-          "sourceType": "pdf",
-          "excerpt": "どもであること。 ＊\u0007日本国籍を有する者で、海外に所在する機関、事業所への勤務または海外での研究・研修を行うことを目的として日本を出 国し、海外に在留していた者または、現在なお在留している者。 区分 第１回 帰国生入試 第２回 帰国生入試 試験日 11月21日（土） 12月12日（土） 事前登録 ※１ 11月９日（月）16：00まで 11月30日（月）16：00まで ホームページ上にある事前登録フォームより申し込みが必要です。p.3参照 出願条件に該当している場合は、メールにて出願までの手順などをご案内いたします。 出願資格 確認提出書類 ①海外の学校に在学中の成績表のコピー（直近のもの） ②Education\u0007History（指定書式あり） ③海外在留証明書",
-          "admissionYear": 2027,
-          "requiresReview": true
-        },
-        "capacity": {
-          "field": "capacity",
-          "value": "男女合わせて90名（EDGE40名 MEDICO20名 VISTA30名） 出願資格 2027年（令和９年）３月に小学校６年の教育課程の修了見込みの者で、2014年４月２日～2015年４月１日に生まれ",
-          "confidence": 0.9,
-          "sourceUrl": "https://salesian-setagaya.ed.jp/wp-content/uploads/salesiansetagayabosyu2027_web-1009koshin.pdf",
-          "sourceType": "pdf",
-          "excerpt": "の急変により学業の継続に支障をきたした場合には、審査の上、授業料等の軽減制度を利用できます。 30,000円 ※2027年度より30,000円に変更となりました。 2 2027年度 サレジアン国際学園世田谷中学校【一般入試】 生徒募集要項 募集定員 男女合わせて90名（EDGE40名 MEDICO20名 VISTA30名） 出願資格 2027年（令和９年）３月に小学校６年の教育課程の修了見込みの者で、2014年４月２日～2015年４月１日に生まれた者。 区分 第１回 第２回 第３回 （特待生）※４ 第４回 MEDICO（特待生）※４ 第５回 試験日 ２月１日（月） ２月２日（火） ２月３日（水） ２月５日（金） 午前 午後 午後 午前 午前 集合時刻 ８：30 15：15 15：1",
-          "admissionYear": 2027,
-          "requiresReview": true
-        },
-        "subjects": {
-          "field": "subjects",
-          "value": "英語\u0007筆記（50分／100点） 英語\u0007エッセイ（30分／50点） 面接\u0007英語と日本語10分程度（受験生のみ） ＊面接は帰国生入試・２月一般入試を通して初回の１回のみとなります",
-          "confidence": 0.9,
-          "sourceUrl": "https://salesian-setagaya.ed.jp/wp-content/uploads/salesiansetagayabosyu2027_web-1009koshin.pdf",
-          "sourceType": "pdf",
-          "excerpt": "認フォームより受験者情報を 必ず登録してください。 ※\u0007１ \u0007登録内容が出願条件に該当している、していないに関わらず、10日以内に登録いただいた連絡先にご返信させていただきます。\u0007 \u0007 指定書式は該当者のみに添付ファイルにてお送りします。 選考方法 英語\u0007筆記（50分／100点） 英語\u0007エッセイ（30分／50点） 面接\u0007英語と日本語10分程度（受験生のみ） ＊面接は帰国生入試・２月一般入試を通して初回の１回のみとなります。 筆記優遇措置 英語筆記試験のスコアに10点加点 ①実用英語技能検定® ２級\u0007\u0007 ②TOEFL\u0007iBT®3.0（従来スコア44）以上 ③TOEFL\u0007Junior®740点以上\u0007 ④IELTS™\u00074.0以上 英語筆記試験のスコアを100点に",
-          "admissionYear": 2027,
-          "requiresReview": true
-        },
-        "interview": {
-          "field": "interview",
-          "value": "面接\u0007英語と日本語 \u0007\u0007\u0007（受験生のみ）\u0007 ※２\u0007英語筆記優遇措置あり",
-          "confidence": 0.88,
-          "sourceUrl": "https://salesian-setagaya.ed.jp/wp-content/uploads/salesiansetagayabosyu2027_web-1009koshin.pdf",
-          "sourceType": "pdf",
-          "excerpt": "数 理科・社会 ４科 \u0007国語・算数 理科・社会 ４科 \u0007国語・算数 理科・社会 ４科 \u0007国語・算数 理科・社会 MEDICO ※１ ２科 算数・理科 VISTA （旧インターナショナルクラス） 国際生・一般生 英語\u0007筆記・英語\u0007エッセイ\u0007 面接\u0007英語と日本語 \u0007\u0007\u0007（受験生のみ）\u0007 ※２\u0007英語筆記優遇措置あり 英語\u0007筆記・英語\u0007エッセイ\u0007 面接\u0007英語と日本語 \u0007\u0007\u0007（受験生のみ）\u0007 ※３\u0007英語筆記優遇措置なし 英語\u0007筆記・英語\u0007エッセイ\u0007 面接\u0007英語と日本語 \u0007\u0007\u0007（受験生のみ）\u0007 ※２\u0007英語筆記優遇措置あり 筆記優遇措置 英語筆記試験のスコア",
-          "admissionYear": 2027,
-          "requiresReview": true
-        },
-        "englishQualificationBenefit": {
-          "field": "englishQualificationBenefit",
-          "value": "TOEFL\u0007iBT®3.0（従来スコア44）以上 ③TOEFL\u0007Junior®740点以上\u0007 ④IELTS™\u00074.0以上 英語筆記試験のスコアを100点に換算（筆記試験免除） ①実用英語技能検定®準１級以上\u0007 ②TOEFL\u0007iBT®4.0（従来スコア72）以上 ③TOEFL\u0007Junior®860点以上\u0007\u0007 ④IELTS™\u00075.5以上 証明書 ①\u0007実用英語技能検定®（CB",
-          "confidence": 0.88,
-          "sourceUrl": "https://salesian-setagaya.ed.jp/wp-content/uploads/salesiansetagayabosyu2027_web-1009koshin.pdf",
-          "sourceType": "pdf",
-          "excerpt": "100点） 英語\u0007エッセイ（30分／50点） 面接\u0007英語と日本語10分程度（受験生のみ） ＊面接は帰国生入試・２月一般入試を通して初回の１回のみとなります。 筆記優遇措置 英語筆記試験のスコアに10点加点 ①実用英語技能検定® ２級\u0007\u0007 ②TOEFL\u0007iBT®3.0（従来スコア44）以上 ③TOEFL\u0007Junior®740点以上\u0007 ④IELTS™\u00074.0以上 英語筆記試験のスコアを100点に換算（筆記試験免除） ①実用英語技能検定®準１級以上\u0007 ②TOEFL\u0007iBT®4.0（従来スコア72）以上 ③TOEFL\u0007Junior®860点以上\u0007\u0007 ④IELTS™\u00075.5以上 証明書 ①\u0007実用英語技能検定®（CBT、S-CBT可）『合格証明書』『デジタル証明書』合格証明書プレビュー画面を 印刷したものも可 ②TOEFL\u0007iBT®（Test\u0007Date\u0007スコアのみ）『Test\u0007Taker\u0007Score\u0007Report』 ③TOEFL\u0007Junior®（Sta",
-          "admissionYear": 2027,
-          "requiresReview": true
-        }
-      },
+      "candidates": [],
+      "selected": {},
       "applied": []
     },
     {
       "id": 9,
       "schoolName": "三輪田学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "capacity",
         "englishQualificationBenefit"
@@ -305,7 +196,7 @@
       "id": 14,
       "schoolName": "千代田中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "capacity",
         "interview"
@@ -333,7 +224,7 @@
       "id": 18,
       "schoolName": "埼玉栄中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "capacity",
         "englishQualificationBenefit"
@@ -443,7 +334,7 @@
       "id": 57,
       "schoolName": "東京都立立川国際中等教育学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "capacity",
         "englishQualificationBenefit"
@@ -513,7 +404,7 @@
       "id": 91,
       "schoolName": "都立立川国際中等教育学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "capacity",
         "englishQualificationBenefit"
@@ -583,7 +474,7 @@
       "id": 95,
       "schoolName": "開智中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "capacity",
         "englishQualificationBenefit"
@@ -693,7 +584,7 @@
       "id": 96,
       "schoolName": "開智所沢中等教育学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "capacity",
         "englishQualificationBenefit"
@@ -803,7 +694,7 @@
       "id": 101,
       "schoolName": "関西学院千里国際中等部",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "capacity",
         "englishQualificationBenefit"
@@ -831,20 +722,20 @@
       "id": 5,
       "schoolName": "サレジアン国際学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "capacity"
       ],
       "priorityReview": true,
       "pdfBudget": 6,
       "fetch": {
-        "url": "https://www.salesian.international.seibi.ac.jp/",
+        "url": "https://www.salesian.international.seibi.ac.jp/temporary/",
         "ok": true,
         "sources": [
           {
-            "url": "https://www.salesian.international.seibi.ac.jp/",
+            "url": "https://www.salesian.international.seibi.ac.jp/temporary/",
             "kind": "html",
-            "characters": 4183
+            "characters": 648
           }
         ],
         "error": null,
@@ -858,7 +749,7 @@
       "id": 34,
       "schoolName": "広尾学園小石川中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "capacity"
       ],
@@ -885,7 +776,7 @@
       "id": 21,
       "schoolName": "大妻中野中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -913,7 +804,7 @@
       "id": 27,
       "schoolName": "山手学院中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1003,7 +894,7 @@
       "id": 30,
       "schoolName": "市川中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1017,7 +908,7 @@
           {
             "url": "https://www.ichigaku.ac.jp/",
             "kind": "html",
-            "characters": 2325
+            "characters": 2294
           }
         ],
         "error": null,
@@ -1031,7 +922,7 @@
       "id": 36,
       "schoolName": "慶應義塾湘南藤沢中等部",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1040,9 +931,15 @@
       "pdfBudget": 6,
       "fetch": {
         "url": "https://www.sfc-js.keio.ac.jp/images/2027_sfcjh_returning_guideline.pdf",
-        "ok": false,
-        "sources": [],
-        "error": "DependencyError: cryptography>=3.1 is required for AES algorithm",
+        "ok": true,
+        "sources": [
+          {
+            "url": "https://www.sfc-js.keio.ac.jp/images/2027_sfcjh_returning_guideline.pdf",
+            "kind": "pdf",
+            "characters": 14852
+          }
+        ],
+        "error": null,
         "statusCode": 200
       },
       "candidates": [],
@@ -1053,7 +950,7 @@
       "id": 38,
       "schoolName": "攻玉社中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1081,7 +978,7 @@
       "id": 40,
       "schoolName": "文化学園大学杉並中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1171,7 +1068,7 @@
       "id": 53,
       "schoolName": "東京都市大学付属中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1261,7 +1158,7 @@
       "id": 54,
       "schoolName": "東京都市大学付属中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1311,7 +1208,7 @@
       "id": 58,
       "schoolName": "東邦大学付属東邦中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1381,7 +1278,7 @@
       "id": 63,
       "schoolName": "横浜雙葉中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1451,7 +1348,7 @@
       "id": 71,
       "schoolName": "湘南白百合学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1479,7 +1376,7 @@
       "id": 75,
       "schoolName": "白百合学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1569,7 +1466,7 @@
       "id": 80,
       "schoolName": "聖光学院中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1591,7 +1488,7 @@
       "id": 84,
       "schoolName": "芝浦工業大学附属中学高等学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1691,7 +1588,7 @@
       "id": 88,
       "schoolName": "逗子開成中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1781,7 +1678,7 @@
       "id": 103,
       "schoolName": "青稜中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview",
         "englishQualificationBenefit"
@@ -1809,7 +1706,7 @@
       "id": 11,
       "schoolName": "公文国際学園中等部",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -1903,7 +1800,7 @@
       "id": 12,
       "schoolName": "共立女子中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -1930,7 +1827,7 @@
       "id": 13,
       "schoolName": "千代田中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -1957,7 +1854,7 @@
       "id": 15,
       "schoolName": "同志社国際中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2026,7 +1923,7 @@
       "id": 16,
       "schoolName": "品川女子学院",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2046,7 +1943,7 @@
       "id": 19,
       "schoolName": "大妻中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2059,7 +1956,7 @@
           {
             "url": "https://www.otsuma.ed.jp/admission/returnee",
             "kind": "html",
-            "characters": 7949
+            "characters": 7940
           },
           {
             "url": "https://www.otsuma.ed.jp/wp/wp-content/uploads/2026/10/e_program.pdf",
@@ -2145,7 +2042,7 @@
       "id": 20,
       "schoolName": "大妻中野中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2172,7 +2069,7 @@
       "id": 22,
       "schoolName": "大宮国際中等教育学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2199,7 +2096,7 @@
       "id": 23,
       "schoolName": "学習院中等科",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2226,7 +2123,7 @@
       "id": 25,
       "schoolName": "実践女子学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2234,20 +2131,68 @@
       "pdfBudget": 6,
       "fetch": {
         "url": "https://hs.jissen.ac.jp/admission/application/iq4b6n0000000naw-att/2027_kikoku_bosyuu1.pdf",
-        "ok": false,
-        "sources": [],
-        "error": "DependencyError: cryptography>=3.1 is required for AES algorithm",
+        "ok": true,
+        "sources": [
+          {
+            "url": "https://hs.jissen.ac.jp/admission/application/iq4b6n0000000naw-att/2027_kikoku_bosyuu1.pdf",
+            "kind": "pdf",
+            "characters": 8603
+          }
+        ],
+        "error": null,
         "statusCode": 200
       },
-      "candidates": [],
-      "selected": {},
+      "candidates": [
+        {
+          "field": "capacity",
+          "value": "出願方法 書類提出方法 【第1回】 【第2回】 入学手続締切日 【1次納入】 12月 2日（水）16：00 【2次納入】 1月22日（金）16：00 ※1次納入の段階で全額納入することも可能です",
+          "confidence": 0.9,
+          "sourceUrl": "https://hs.jissen.ac.jp/admission/application/iq4b6n0000000naw-att/2027_kikoku_bosyuu1.pdf",
+          "sourceType": "pdf",
+          "excerpt": "・・・・・・・・・・・・・・・・・・・・・・P5 WEB 出願について・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・P6 2 【来校型】第1回帰国生入試 【来校型】第2回帰国生入試 11月20日(金) 12月17日(木) 募集人員 出願方法 書類提出方法 【第1回】 【第2回】 入学手続締切日 【1次納入】 12月 2日（水）16：00 【2次納入】 1月22日（金）16：00 ※1次納入の段階で全額納入することも可能です。 【1次納入】 12月21日（月）16：00 【2次納入】 1月22日（金）16：00 ※1次納入の段階で全額納入することも可能です。 入学金 入学説明会日時 試験時間割 入 室 時 間 : 8：00 ～ 入 室 完 了 : 8：30 算",
+          "admissionYear": 2027,
+          "requiresReview": true
+        },
+        {
+          "field": "interview",
+          "value": "面接（音読含む",
+          "confidence": 0.88,
+          "sourceUrl": "https://hs.jissen.ac.jp/admission/application/iq4b6n0000000naw-att/2027_kikoku_bosyuu1.pdf",
+          "sourceType": "pdf",
+          "excerpt": "きる「入学手続システム」での情報登録完了をもって入学手続完了となります。 230,000円 ※1次納入時100,000円、2次納入時130,000円 2月11日(木・祝) ※時間については、合格後にご案内させていただきます。 算数 30分 面接（音読含む） 15分程度 ※「自己PRシート」に基づいて面接を行います。 検定料 22,000円 出願に際し、各種クレジットカード・コンビニエンスストア・ペイジーでのお支払い方法が選べます。 （お支払いには別途手数料がかかりますのであらかじめご了承く",
+          "admissionYear": 2027,
+          "requiresReview": true
+        }
+      ],
+      "selected": {
+        "capacity": {
+          "field": "capacity",
+          "value": "出願方法 書類提出方法 【第1回】 【第2回】 入学手続締切日 【1次納入】 12月 2日（水）16：00 【2次納入】 1月22日（金）16：00 ※1次納入の段階で全額納入することも可能です",
+          "confidence": 0.9,
+          "sourceUrl": "https://hs.jissen.ac.jp/admission/application/iq4b6n0000000naw-att/2027_kikoku_bosyuu1.pdf",
+          "sourceType": "pdf",
+          "excerpt": "・・・・・・・・・・・・・・・・・・・・・・P5 WEB 出願について・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・・P6 2 【来校型】第1回帰国生入試 【来校型】第2回帰国生入試 11月20日(金) 12月17日(木) 募集人員 出願方法 書類提出方法 【第1回】 【第2回】 入学手続締切日 【1次納入】 12月 2日（水）16：00 【2次納入】 1月22日（金）16：00 ※1次納入の段階で全額納入することも可能です。 【1次納入】 12月21日（月）16：00 【2次納入】 1月22日（金）16：00 ※1次納入の段階で全額納入することも可能です。 入学金 入学説明会日時 試験時間割 入 室 時 間 : 8：00 ～ 入 室 完 了 : 8：30 算",
+          "admissionYear": 2027,
+          "requiresReview": true
+        },
+        "interview": {
+          "field": "interview",
+          "value": "面接（音読含む",
+          "confidence": 0.88,
+          "sourceUrl": "https://hs.jissen.ac.jp/admission/application/iq4b6n0000000naw-att/2027_kikoku_bosyuu1.pdf",
+          "sourceType": "pdf",
+          "excerpt": "きる「入学手続システム」での情報登録完了をもって入学手続完了となります。 230,000円 ※1次納入時100,000円、2次納入時130,000円 2月11日(木・祝) ※時間については、合格後にご案内させていただきます。 算数 30分 面接（音読含む） 15分程度 ※「自己PRシート」に基づいて面接を行います。 検定料 22,000円 出願に際し、各種クレジットカード・コンビニエンスストア・ペイジーでのお支払い方法が選べます。 （お支払いには別途手数料がかかりますのであらかじめご了承く",
+          "admissionYear": 2027,
+          "requiresReview": true
+        }
+      },
       "applied": []
     },
     {
       "id": 29,
       "schoolName": "工学院大学附属中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2376,7 +2321,7 @@
       "id": 31,
       "schoolName": "帝京中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2403,7 +2348,7 @@
       "id": 33,
       "schoolName": "広尾学園中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2430,7 +2375,7 @@
       "id": 37,
       "schoolName": "成蹊中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2499,7 +2444,7 @@
       "id": 41,
       "schoolName": "日本大学中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -2526,7 +2471,7 @@
       "id": 42,
       "schoolName": "早稲田佐賀中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2595,7 +2540,7 @@
       "id": 45,
       "schoolName": "昭和女子大学附属中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -2684,7 +2629,7 @@
       "id": 47,
       "schoolName": "昭和学院秀英中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2697,43 +2642,21 @@
           {
             "url": "https://www.showa-shuei.ed.jp/",
             "kind": "html",
-            "characters": 4018
+            "characters": 3709
           }
         ],
         "error": null,
         "statusCode": 200
       },
-      "candidates": [
-        {
-          "field": "capacity",
-          "value": "になり次第締め切りとさせていただきます",
-          "confidence": 0.86,
-          "sourceUrl": "https://www.showa-shuei.ed.jp/",
-          "sourceType": "html",
-          "excerpt": "生徒に秀英の学校生活について質問していただくこともできます。 ○対象 ①本校中学校の受験を希望する小学生・保護者 ②本校高等学校の受験を希望する中学生・保護者 ○募集人数 各回、①・②それぞれ10組ずつ 1組2名様まででお願いいたします。 定員になり次第締め切りとさせていただきます。 ○開催日時 10/17（土）13:30～ 10/24（土）13:30～ 11/14（土）13:30～ 11/21（土）13:30～ 11/28（土）13:30～ ○お申し込み期間 9/27（日）9:00～開催前日まで もっと見る Pic",
-          "admissionYear": 2027,
-          "requiresReview": true
-        }
-      ],
-      "selected": {
-        "capacity": {
-          "field": "capacity",
-          "value": "になり次第締め切りとさせていただきます",
-          "confidence": 0.86,
-          "sourceUrl": "https://www.showa-shuei.ed.jp/",
-          "sourceType": "html",
-          "excerpt": "生徒に秀英の学校生活について質問していただくこともできます。 ○対象 ①本校中学校の受験を希望する小学生・保護者 ②本校高等学校の受験を希望する中学生・保護者 ○募集人数 各回、①・②それぞれ10組ずつ 1組2名様まででお願いいたします。 定員になり次第締め切りとさせていただきます。 ○開催日時 10/17（土）13:30～ 10/24（土）13:30～ 11/14（土）13:30～ 11/21（土）13:30～ 11/28（土）13:30～ ○お申し込み期間 9/27（日）9:00～開催前日まで もっと見る Pic",
-          "admissionYear": 2027,
-          "requiresReview": true
-        }
-      },
+      "candidates": [],
+      "selected": {},
       "applied": []
     },
     {
       "id": 48,
       "schoolName": "暁星中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2741,16 +2664,9 @@
       "pdfBudget": 6,
       "fetch": {
         "url": "https://www.gyosei-h.ed.jp/images/uploads/returning_r9.pdf",
-        "ok": true,
-        "sources": [
-          {
-            "url": "https://www.gyosei-h.ed.jp/images/uploads/returning_r9.pdf",
-            "kind": "pdf",
-            "characters": 1935
-          }
-        ],
-        "error": null,
-        "statusCode": 200
+        "ok": false,
+        "sources": [],
+        "error": "ConnectTimeout: HTTPSConnectionPool(host='www.gyosei-h.ed.jp', port=443): Max retries exceeded with url: /images/uploads/returning_r9.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.gyosei-h.ed.jp', port=443) at 0x7f2c5de68200>, 'Connection to www.gyosei-h.ed.jp timed out. (connect timeout=10)'))"
       },
       "candidates": [],
       "selected": {},
@@ -2760,7 +2676,7 @@
       "id": 50,
       "schoolName": "東京女学館中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -2768,20 +2684,88 @@
       "pdfBudget": 6,
       "fetch": {
         "url": "https://mhs.tjk.ed.jp/files/fb898fb0f391333d6bc09a00793d69c7cd3e3ee0.pdf",
-        "ok": false,
-        "sources": [],
-        "error": "DependencyError: cryptography>=3.1 is required for AES algorithm",
+        "ok": true,
+        "sources": [
+          {
+            "url": "https://mhs.tjk.ed.jp/files/fb898fb0f391333d6bc09a00793d69c7cd3e3ee0.pdf",
+            "kind": "pdf",
+            "characters": 6090
+          }
+        ],
+        "error": null,
         "statusCode": 200
       },
-      "candidates": [],
-      "selected": {},
+      "candidates": [
+        {
+          "field": "examDates",
+          "value": "2026 年 11 月 28 日（土）午後 募集人員 第１学年 女子 30 名 出願資格 次の①・②の条件を両方満たしていること",
+          "confidence": 0.9,
+          "sourceUrl": "https://mhs.tjk.ed.jp/files/fb898fb0f391333d6bc09a00793d69c7cd3e3ee0.pdf",
+          "sourceType": "pdf",
+          "excerpt": "-3400-0867 (月～土 9:00 ～16:30) 教務部 入試担当 東京女学館中学校・高等学校ホームページ https://mhs.tjk.ed.jp/ 2 2027 年度 東京女学館中学校 国際学級帰国生入試生徒募集要項（抜粋） 試験日 2026 年 11 月 28 日（土）午後 募集人員 第１学年 女子 30 名 出願資格 次の①・②の条件を両方満たしていること。 ①2027 年 3 月、小学校卒業見込みの女子、またはそれに準ずる者（日本人学校小学部卒業見込みの者、 または現地校・現地インターナショナルスクールで６年の課程を修了した者、または在学中で 2027 年 4 月 1 日時点で満 12 歳",
+          "admissionYear": 2027,
+          "requiresReview": true
+        },
+        {
+          "field": "capacity",
+          "value": "第１学年 女子 30 名 出願資格 次の①・②の条件を両方満たしていること",
+          "confidence": 0.9,
+          "sourceUrl": "https://mhs.tjk.ed.jp/files/fb898fb0f391333d6bc09a00793d69c7cd3e3ee0.pdf",
+          "sourceType": "pdf",
+          "excerpt": "0) 教務部 入試担当 東京女学館中学校・高等学校ホームページ https://mhs.tjk.ed.jp/ 2 2027 年度 東京女学館中学校 国際学級帰国生入試生徒募集要項（抜粋） 試験日 2026 年 11 月 28 日（土）午後 募集人員 第１学年 女子 30 名 出願資格 次の①・②の条件を両方満たしていること。 ①2027 年 3 月、小学校卒業見込みの女子、またはそれに準ずる者（日本人学校小学部卒業見込みの者、 または現地校・現地インターナショナルスクールで６年の課程を修了した者、または在学中で 2027 年 4 月 1 日時点で満 12 歳",
+          "admissionYear": 2027,
+          "requiresReview": true
+        },
+        {
+          "field": "subjects",
+          "value": "配点 試験時間 14:20～15:00 までの間に入室 ①算数（30 分・50 点） 15:20～15:50 ＋ 英語資格（50 点） ②算数（30 分・50 点） 15:20～15:50 国語（30 分・50 点） 16:05～16:35 試験科目は①または②の選択制とします",
+          "confidence": 0.9,
+          "sourceUrl": "https://mhs.tjk.ed.jp/files/fb898fb0f391333d6bc09a00793d69c7cd3e3ee0.pdf",
+          "sourceType": "pdf",
+          "excerpt": "件から若干外れる場合はご相談ください。 提出書類 写真票（試験当日持参） 海外在留証明書（出願時に提出） 英検合格証コピー（該当の方のみ出願時に提出） 出願開始 11 月 4 日（水）0:00 出願終了 11 月 27 日（金）16:00 試験科目 配点 試験時間 14:20～15:00 までの間に入室 ①算数（30 分・50 点） 15:20～15:50 ＋ 英語資格（50 点） ②算数（30 分・50 点） 15:20～15:50 国語（30 分・50 点） 16:05～16:35 試験科目は①または②の選択制とします。 ①を選択できるのは、英検準２級以上を取得している方のみとなります。 級毎に、以下の得点となります。 ※英検準 2 級 40 点・2 級 45 点・準 1 級以上 50 点 ★英検以外の英語検定保有者は CEFR レベル(A2 以上)に準",
+          "admissionYear": 2027,
+          "requiresReview": true
+        }
+      ],
+      "selected": {
+        "examDates": {
+          "field": "examDates",
+          "value": "2026 年 11 月 28 日（土）午後 募集人員 第１学年 女子 30 名 出願資格 次の①・②の条件を両方満たしていること",
+          "confidence": 0.9,
+          "sourceUrl": "https://mhs.tjk.ed.jp/files/fb898fb0f391333d6bc09a00793d69c7cd3e3ee0.pdf",
+          "sourceType": "pdf",
+          "excerpt": "-3400-0867 (月～土 9:00 ～16:30) 教務部 入試担当 東京女学館中学校・高等学校ホームページ https://mhs.tjk.ed.jp/ 2 2027 年度 東京女学館中学校 国際学級帰国生入試生徒募集要項（抜粋） 試験日 2026 年 11 月 28 日（土）午後 募集人員 第１学年 女子 30 名 出願資格 次の①・②の条件を両方満たしていること。 ①2027 年 3 月、小学校卒業見込みの女子、またはそれに準ずる者（日本人学校小学部卒業見込みの者、 または現地校・現地インターナショナルスクールで６年の課程を修了した者、または在学中で 2027 年 4 月 1 日時点で満 12 歳",
+          "admissionYear": 2027,
+          "requiresReview": true
+        },
+        "capacity": {
+          "field": "capacity",
+          "value": "第１学年 女子 30 名 出願資格 次の①・②の条件を両方満たしていること",
+          "confidence": 0.9,
+          "sourceUrl": "https://mhs.tjk.ed.jp/files/fb898fb0f391333d6bc09a00793d69c7cd3e3ee0.pdf",
+          "sourceType": "pdf",
+          "excerpt": "0) 教務部 入試担当 東京女学館中学校・高等学校ホームページ https://mhs.tjk.ed.jp/ 2 2027 年度 東京女学館中学校 国際学級帰国生入試生徒募集要項（抜粋） 試験日 2026 年 11 月 28 日（土）午後 募集人員 第１学年 女子 30 名 出願資格 次の①・②の条件を両方満たしていること。 ①2027 年 3 月、小学校卒業見込みの女子、またはそれに準ずる者（日本人学校小学部卒業見込みの者、 または現地校・現地インターナショナルスクールで６年の課程を修了した者、または在学中で 2027 年 4 月 1 日時点で満 12 歳",
+          "admissionYear": 2027,
+          "requiresReview": true
+        },
+        "subjects": {
+          "field": "subjects",
+          "value": "配点 試験時間 14:20～15:00 までの間に入室 ①算数（30 分・50 点） 15:20～15:50 ＋ 英語資格（50 点） ②算数（30 分・50 点） 15:20～15:50 国語（30 分・50 点） 16:05～16:35 試験科目は①または②の選択制とします",
+          "confidence": 0.9,
+          "sourceUrl": "https://mhs.tjk.ed.jp/files/fb898fb0f391333d6bc09a00793d69c7cd3e3ee0.pdf",
+          "sourceType": "pdf",
+          "excerpt": "件から若干外れる場合はご相談ください。 提出書類 写真票（試験当日持参） 海外在留証明書（出願時に提出） 英検合格証コピー（該当の方のみ出願時に提出） 出願開始 11 月 4 日（水）0:00 出願終了 11 月 27 日（金）16:00 試験科目 配点 試験時間 14:20～15:00 までの間に入室 ①算数（30 分・50 点） 15:20～15:50 ＋ 英語資格（50 点） ②算数（30 分・50 点） 15:20～15:50 国語（30 分・50 点） 16:05～16:35 試験科目は①または②の選択制とします。 ①を選択できるのは、英検準２級以上を取得している方のみとなります。 級毎に、以下の得点となります。 ※英検準 2 級 40 点・2 級 45 点・準 1 級以上 50 点 ★英検以外の英語検定保有者は CEFR レベル(A2 以上)に準",
+          "admissionYear": 2027,
+          "requiresReview": true
+        }
+      },
       "applied": []
     },
     {
       "id": 51,
       "schoolName": "東京女学館中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -2789,20 +2773,108 @@
       "pdfBudget": 6,
       "fetch": {
         "url": "https://mhs.tjk.ed.jp/files/144d755537a73dd89d6220c691cb26f8bc796497.pdf",
-        "ok": false,
-        "sources": [],
-        "error": "DependencyError: cryptography>=3.1 is required for AES algorithm",
+        "ok": true,
+        "sources": [
+          {
+            "url": "https://mhs.tjk.ed.jp/files/144d755537a73dd89d6220c691cb26f8bc796497.pdf",
+            "kind": "pdf",
+            "characters": 1508
+          }
+        ],
+        "error": null,
         "statusCode": 200
       },
-      "candidates": [],
-      "selected": {},
+      "candidates": [
+        {
+          "field": "examDates",
+          "value": "2026年 11月28日（土）午後 2027年 2月1日（月）午前 2027年 2月2日（火）午後 募集人員 第１学年 女子 30名 第１学年 女子 20名 第１学年 女子 10名 帰国生 若干名 出願資格 次の①・②の条件を両方満たしていること",
+          "confidence": 0.9,
+          "sourceUrl": "https://mhs.tjk.ed.jp/files/144d755537a73dd89d6220c691cb26f8bc796497.pdf",
+          "sourceType": "pdf",
+          "excerpt": "帰国生入試 第1回 第2回 試験日 2026年 11月28日（土）午後 2027年 2月1日（月）午前 2027年 2月2日（火）午後 募集人員 第１学年 女子 30名 第１学年 女子 20名 第１学年 女子 10名 帰国生 若干名 出願資格 次の①・②の条件を両方満たしていること。 ①2027年3月、小学校卒業見込みの女子、またはそれに 準ずる者（日本人学校小学部卒業見込みの者、または現 地校・現地インターナショナルスクールで６年の課程を 修了した者、または在学中で2027年4月1日時点で満12 歳または13歳であ",
+          "admissionYear": 2027,
+          "requiresReview": true
+        },
+        {
+          "field": "capacity",
+          "value": "第１学年 女子 30名 第１学年 女子 20名 第１学年 女子 10名 帰国生 若干名 出願資格 次の①・②の条件を両方満たしていること",
+          "confidence": 0.9,
+          "sourceUrl": "https://mhs.tjk.ed.jp/files/144d755537a73dd89d6220c691cb26f8bc796497.pdf",
+          "sourceType": "pdf",
+          "excerpt": "帰国生入試 第1回 第2回 試験日 2026年 11月28日（土）午後 2027年 2月1日（月）午前 2027年 2月2日（火）午後 募集人員 第１学年 女子 30名 第１学年 女子 20名 第１学年 女子 10名 帰国生 若干名 出願資格 次の①・②の条件を両方満たしていること。 ①2027年3月、小学校卒業見込みの女子、またはそれに 準ずる者（日本人学校小学部卒業見込みの者、または現 地校・現地インターナショナルスクールで６年の課程を 修了した者、または在学中で2027年4月1日時点で満12 歳または13歳であ",
+          "admissionYear": 2027,
+          "requiresReview": true
+        },
+        {
+          "field": "subjects",
+          "value": "は①または②の選択制とします",
+          "confidence": 0.9,
+          "sourceUrl": "https://mhs.tjk.ed.jp/files/144d755537a73dd89d6220c691cb26f8bc796497.pdf",
+          "sourceType": "pdf",
+          "excerpt": "3:30 2月2日（火）6:00 14:20～15:00までの間に入室 ①算数（30分・50点） 15:20～15:50 英語資格（50点） ②算数（30分・50点） 15:20～15:50 国語（30分・50点） 16:05～16:35 試験科目は①または②の選択制とします。 8:20までに入室 国語（50分・100点） 8:50～9:40 算数（50分・100点） 10:00～10:50 15:00までに入室 国語（50分・100点） 15:20～16:10 算数（50分・100点） 16:30～17:20",
+          "admissionYear": 2027,
+          "requiresReview": true
+        },
+        {
+          "field": "englishQualificationBenefit",
+          "value": "英検合格証コピー（該当の方のみ出願時に提出） 試験科目 配点 試験時間 1月10日（日）0:00 ★英検準２級以上を取得している方が証明書を提出した場 合、以下のように加点となります",
+          "confidence": 0.88,
+          "sourceUrl": "https://mhs.tjk.ed.jp/files/144d755537a73dd89d6220c691cb26f8bc796497.pdf",
+          "sourceType": "pdf",
+          "excerpt": "出欠の記録が記載されているもの。 すべての面をA４判でコピーする。 2月5日（金）13:00までに、miraicompass入学金決済サイトに て入学金を納入して下さい。 写真票（試験当日持参） 海外在留証明書（該当の方のみ出願時に提出） 英検合格証コピー（該当の方のみ出願時に提出） 試験科目 配点 試験時間 1月10日（日）0:00 ★英検準２級以上を取得している方が証明書を提出した場 合、以下のように加点となります。 ※準2級5点・2級10点・準1級以上15点 ★英検以外の英語検定保有者はCEFRレベル(A2以上)に準じた得点となります。 2027年度 東京女学館中学校 国際学級生徒募集要項（抜粋） 注） １．上の表は募集要項の抜粋です。詳しくは必ず",
+          "admissionYear": 2027,
+          "requiresReview": true
+        }
+      ],
+      "selected": {
+        "examDates": {
+          "field": "examDates",
+          "value": "2026年 11月28日（土）午後 2027年 2月1日（月）午前 2027年 2月2日（火）午後 募集人員 第１学年 女子 30名 第１学年 女子 20名 第１学年 女子 10名 帰国生 若干名 出願資格 次の①・②の条件を両方満たしていること",
+          "confidence": 0.9,
+          "sourceUrl": "https://mhs.tjk.ed.jp/files/144d755537a73dd89d6220c691cb26f8bc796497.pdf",
+          "sourceType": "pdf",
+          "excerpt": "帰国生入試 第1回 第2回 試験日 2026年 11月28日（土）午後 2027年 2月1日（月）午前 2027年 2月2日（火）午後 募集人員 第１学年 女子 30名 第１学年 女子 20名 第１学年 女子 10名 帰国生 若干名 出願資格 次の①・②の条件を両方満たしていること。 ①2027年3月、小学校卒業見込みの女子、またはそれに 準ずる者（日本人学校小学部卒業見込みの者、または現 地校・現地インターナショナルスクールで６年の課程を 修了した者、または在学中で2027年4月1日時点で満12 歳または13歳であ",
+          "admissionYear": 2027,
+          "requiresReview": true
+        },
+        "capacity": {
+          "field": "capacity",
+          "value": "第１学年 女子 30名 第１学年 女子 20名 第１学年 女子 10名 帰国生 若干名 出願資格 次の①・②の条件を両方満たしていること",
+          "confidence": 0.9,
+          "sourceUrl": "https://mhs.tjk.ed.jp/files/144d755537a73dd89d6220c691cb26f8bc796497.pdf",
+          "sourceType": "pdf",
+          "excerpt": "帰国生入試 第1回 第2回 試験日 2026年 11月28日（土）午後 2027年 2月1日（月）午前 2027年 2月2日（火）午後 募集人員 第１学年 女子 30名 第１学年 女子 20名 第１学年 女子 10名 帰国生 若干名 出願資格 次の①・②の条件を両方満たしていること。 ①2027年3月、小学校卒業見込みの女子、またはそれに 準ずる者（日本人学校小学部卒業見込みの者、または現 地校・現地インターナショナルスクールで６年の課程を 修了した者、または在学中で2027年4月1日時点で満12 歳または13歳であ",
+          "admissionYear": 2027,
+          "requiresReview": true
+        },
+        "subjects": {
+          "field": "subjects",
+          "value": "は①または②の選択制とします",
+          "confidence": 0.9,
+          "sourceUrl": "https://mhs.tjk.ed.jp/files/144d755537a73dd89d6220c691cb26f8bc796497.pdf",
+          "sourceType": "pdf",
+          "excerpt": "3:30 2月2日（火）6:00 14:20～15:00までの間に入室 ①算数（30分・50点） 15:20～15:50 英語資格（50点） ②算数（30分・50点） 15:20～15:50 国語（30分・50点） 16:05～16:35 試験科目は①または②の選択制とします。 8:20までに入室 国語（50分・100点） 8:50～9:40 算数（50分・100点） 10:00～10:50 15:00までに入室 国語（50分・100点） 15:20～16:10 算数（50分・100点） 16:30～17:20",
+          "admissionYear": 2027,
+          "requiresReview": true
+        },
+        "englishQualificationBenefit": {
+          "field": "englishQualificationBenefit",
+          "value": "英検合格証コピー（該当の方のみ出願時に提出） 試験科目 配点 試験時間 1月10日（日）0:00 ★英検準２級以上を取得している方が証明書を提出した場 合、以下のように加点となります",
+          "confidence": 0.88,
+          "sourceUrl": "https://mhs.tjk.ed.jp/files/144d755537a73dd89d6220c691cb26f8bc796497.pdf",
+          "sourceType": "pdf",
+          "excerpt": "出欠の記録が記載されているもの。 すべての面をA４判でコピーする。 2月5日（金）13:00までに、miraicompass入学金決済サイトに て入学金を納入して下さい。 写真票（試験当日持参） 海外在留証明書（該当の方のみ出願時に提出） 英検合格証コピー（該当の方のみ出願時に提出） 試験科目 配点 試験時間 1月10日（日）0:00 ★英検準２級以上を取得している方が証明書を提出した場 合、以下のように加点となります。 ※準2級5点・2級10点・準1級以上15点 ★英検以外の英語検定保有者はCEFRレベル(A2以上)に準じた得点となります。 2027年度 東京女学館中学校 国際学級生徒募集要項（抜粋） 注） １．上の表は募集要項の抜粋です。詳しくは必ず",
+          "admissionYear": 2027,
+          "requiresReview": true
+        }
+      },
       "applied": []
     },
     {
       "id": 52,
       "schoolName": "東京学芸大学附属国際中等教育学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2871,7 +2943,7 @@
       "id": 55,
       "schoolName": "東京都市大学等々力中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2898,7 +2970,7 @@
       "id": 56,
       "schoolName": "東京都立白鷗高等学校附属中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2947,7 +3019,7 @@
       "id": 59,
       "schoolName": "栄東中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -2996,7 +3068,7 @@
       "id": 62,
       "schoolName": "桐蔭学園中等教育学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -3085,7 +3157,7 @@
       "id": 64,
       "schoolName": "江戸川女子中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3112,7 +3184,7 @@
       "id": 65,
       "schoolName": "洗足学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3221,7 +3293,7 @@
       "id": 66,
       "schoolName": "浦和実業学園中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3239,7 +3311,7 @@
       "id": 67,
       "schoolName": "海城中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3348,7 +3420,7 @@
       "id": 68,
       "schoolName": "清泉女学院中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3457,7 +3529,7 @@
       "id": 69,
       "schoolName": "渋谷教育学園幕張中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3546,7 +3618,7 @@
       "id": 70,
       "schoolName": "渋谷教育学園渋谷中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3615,7 +3687,7 @@
       "id": 72,
       "schoolName": "玉川学園中学部",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3714,7 +3786,7 @@
       "id": 74,
       "schoolName": "田園調布学園中等部",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3813,7 +3885,7 @@
       "id": 77,
       "schoolName": "神奈川大学附属中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -3840,7 +3912,7 @@
       "id": 78,
       "schoolName": "立命館宇治中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -3949,7 +4021,7 @@
       "id": 79,
       "schoolName": "立教池袋中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4038,7 +4110,7 @@
       "id": 81,
       "schoolName": "芝国際中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4065,7 +4137,7 @@
       "id": 82,
       "schoolName": "芝国際中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4092,7 +4164,7 @@
       "id": 83,
       "schoolName": "芝浦工業大学附属中学高等学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4181,7 +4253,7 @@
       "id": 93,
       "schoolName": "鎌倉女学院中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4208,7 +4280,7 @@
       "id": 94,
       "schoolName": "鎌倉女学院中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4277,7 +4349,7 @@
       "id": 97,
       "schoolName": "開智日本橋学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4304,7 +4376,7 @@
       "id": 99,
       "schoolName": "開智望中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4413,7 +4485,7 @@
       "id": 100,
       "schoolName": "関東学院中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -4482,7 +4554,7 @@
       "id": 102,
       "schoolName": "青山学院横浜英和中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4509,7 +4581,7 @@
       "id": 104,
       "schoolName": "順天中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4536,7 +4608,7 @@
       "id": 105,
       "schoolName": "順天中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4563,7 +4635,7 @@
       "id": 106,
       "schoolName": "頌栄女子学院中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4657,7 +4729,7 @@
       "id": 107,
       "schoolName": "頌栄女子学院中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -4766,7 +4838,7 @@
       "id": 108,
       "schoolName": "駒込中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "englishQualificationBenefit"
       ],
@@ -4793,7 +4865,7 @@
       "id": 110,
       "schoolName": "麗澤中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [
         "interview"
       ],
@@ -4872,7 +4944,7 @@
       "id": 1,
       "schoolName": "かえつ有明中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -4919,7 +4991,7 @@
       "id": 2,
       "schoolName": "かえつ有明中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -4966,7 +5038,7 @@
       "id": 3,
       "schoolName": "カリタス女子中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5053,7 +5125,7 @@
       "id": 6,
       "schoolName": "ドルトン東京学園中等部",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5061,7 +5133,7 @@
         "url": "https://www.daltontokyo.ed.jp/wp/wp-content/themes/dalton/assets/PDF/2027dalton_Radmission.pdf",
         "ok": false,
         "sources": [],
-        "error": "ConnectTimeout: HTTPSConnectionPool(host='www.daltontokyo.ed.jp', port=443): Max retries exceeded with url: /wp/wp-content/themes/dalton/assets/PDF/2027dalton_Radmission.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.daltontokyo.ed.jp', port=443) at 0x7e1b08db00b0>, 'Connection to www.daltontokyo.ed.jp timed out. (connect timeout=10)'))"
+        "error": "ConnectTimeout: HTTPSConnectionPool(host='www.daltontokyo.ed.jp', port=443): Max retries exceeded with url: /wp/wp-content/themes/dalton/assets/PDF/2027dalton_Radmission.pdf (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.daltontokyo.ed.jp', port=443) at 0x7f2c5e4db560>, 'Connection to www.daltontokyo.ed.jp timed out. (connect timeout=10)'))"
       },
       "candidates": [],
       "selected": {},
@@ -5071,7 +5143,7 @@
       "id": 7,
       "schoolName": "三田国際科学学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5178,7 +5250,7 @@
       "id": 8,
       "schoolName": "三田国際科学学園中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5305,7 +5377,7 @@
       "id": 10,
       "schoolName": "佼成学園女子中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5330,7 +5402,7 @@
       "id": 24,
       "schoolName": "宝仙学園中学校 理数インター",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5355,7 +5427,7 @@
       "id": 26,
       "schoolName": "富士見丘中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5462,7 +5534,7 @@
       "id": 28,
       "schoolName": "山脇学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5529,7 +5601,7 @@
       "id": 32,
       "schoolName": "広尾学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5554,7 +5626,7 @@
       "id": 35,
       "schoolName": "広尾学園小石川中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5579,7 +5651,7 @@
       "id": 39,
       "schoolName": "文化学園大学杉並中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5666,7 +5738,7 @@
       "id": 43,
       "schoolName": "明星 Institution 中等教育部",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5682,7 +5754,7 @@
       "id": 44,
       "schoolName": "昭和女子大学附属中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5769,7 +5841,7 @@
       "id": 46,
       "schoolName": "昭和学院中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5794,7 +5866,7 @@
       "id": 60,
       "schoolName": "桐光学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5812,7 +5884,7 @@
       "id": 61,
       "schoolName": "桐光学園中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5830,7 +5902,7 @@
       "id": 73,
       "schoolName": "玉川学園中学部",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -5927,7 +5999,7 @@
       "id": 76,
       "schoolName": "目白研心中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -6034,7 +6106,7 @@
       "id": 85,
       "schoolName": "茗溪学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -6081,7 +6153,7 @@
       "id": 86,
       "schoolName": "西大和学園中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -6106,7 +6178,7 @@
       "id": 87,
       "schoolName": "西武学園文理中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -6117,12 +6189,17 @@
           {
             "url": "https://www.bunri-s.ed.jp/senior/entrance/admission/",
             "kind": "html",
-            "characters": 1709
+            "characters": 1732
           },
           {
             "url": "https://www.bunri-s.ed.jp/wp-content/uploads/2026/09/EEG_S_2027.pdf",
             "kind": "pdf",
             "characters": 10000
+          },
+          {
+            "url": "https://www.bunri-s.ed.jp/wp-content/uploads/2026/12/senior2027_daitai_form_261209.pdf",
+            "kind": "pdf",
+            "characters": 941
           },
           {
             "url": "https://www.bunri-s.ed.jp/wp-content/uploads/2026/10/declaration_Overseas_residence2027_senior.pdf",
@@ -6203,7 +6280,7 @@
       "id": 89,
       "schoolName": "郁文館中学校",
       "category": "帰国入試",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -6221,7 +6298,7 @@
       "id": 90,
       "schoolName": "郁文館中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -6239,7 +6316,7 @@
       "id": 98,
       "schoolName": "開智日本橋学園中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -6264,7 +6341,7 @@
       "id": 109,
       "schoolName": "駒込中学校",
       "category": "英語受験",
-      "checkedAt": "2026-12-07T00:10:53+00:00",
+      "checkedAt": "2026-12-14T07:50:19+00:00",
       "unverifiedFields": [],
       "priorityReview": false,
       "pdfBudget": 3,
@@ -6275,7 +6352,7 @@
           {
             "url": "https://www.komagome.ed.jp/",
             "kind": "html",
-            "characters": 6125
+            "characters": 6116
           }
         ],
         "error": null,
