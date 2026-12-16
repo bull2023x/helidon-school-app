@@ -1,0 +1,15 @@
+.school-search{margin:12px 0;padding:14px;border:1px solid #b8ccd7;border-radius:8px;background:#f4f9fc;color:#173746}
+.school-search h2{margin:0 0 8px;font-size:1.1rem}
+.school-search label{display:block;font-size:.85rem;font-weight:700;margin:5px 0}
+.school-search textarea{display:block;width:min(760px,100%);padding:8px;border:1px solid #839fac;border-radius:5px;font:inherit;font-size:1rem;resize:vertical}
+.school-search-help,.school-search p{font-size:.82rem;margin:6px 0;line-height:1.55}
+.school-search button{min-height:42px;padding:6px 12px;margin-top:5px;border:0;border-radius:5px;background:#175573;color:#fff;font-weight:700}
+.school-search button:disabled{opacity:.65}
+.school-search button:focus-visible,.school-search a:focus-visible,.school-search textarea:focus-visible{outline:2px solid #a9480a;outline-offset:2px}
+#school-search-status{font-weight:700}
+#school-search-results ol{padding-inline-start:1.5rem;margin:8px 0}
+#school-search-results ol>li{padding:8px 10px;margin:6px 0;border:1px solid #d3e1e9;border-radius:5px;background:white;overflow-wrap:anywhere}
+#school-search-results h3{margin:0;font-size:.96rem}
+#school-search-results ul{padding-inline-start:1.25rem}
+#school-search-results li li{margin-block:4px;line-height:1.5}
+#school-search-results a{display:inline-block;margin-inline-end:10px;text-decoration:underline}

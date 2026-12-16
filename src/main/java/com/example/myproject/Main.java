@@ -4,10 +4,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
 import io.helidon.http.HeaderNames;
 import io.helidon.common.config.Config;
 import io.helidon.logging.common.LogConfig;
@@ -159,161 +155,6 @@ public class Main {
         return html.toString();
     }
 
-private static String extractGeminiText(String json) {
-    if (json == null || json.isBlank()) {
-        return "Gemini response was empty.";
-    }
-
-    String marker = "\"text\": \"";
-    int start = json.indexOf(marker);
-    if (start < 0) {
-        return "Could not extract text from Gemini response: " + json;
-    }
-
-    start += marker.length();
-    StringBuilder sb = new StringBuilder();
-
-    sb.append("対象は").append(AdmissionsPolicy.targetYear()).append("年度入学です。未確認の項目を推測で補完したり、前年の日付を繰り上げたりしないでください。\n");
-    boolean escaped = false;
-
-    for (int i = start; i < json.length(); i++) {
-        char c = json.charAt(i);
-
-        if (escaped) {
-            switch (c) {
-                case 'n' -> sb.append('\n');
-                case 't' -> sb.append('\t');
-                case 'r' -> sb.append('\r');
-                case '"' -> sb.append('"');
-                case '\\' -> sb.append('\\');
-                default -> sb.append(c);
-            }
-            escaped = false;
-            continue;
-        }
-
-        if (c == '\\') {
-            escaped = true;
-            continue;
-        }
-
-        if (c == '"') {
-            break;
-        }
-
-        sb.append(c);
-    }
-
-    return sb.toString();
-}
-
-private static String callGemini(String prompt) throws Exception {
-    String apiKey = System.getenv("GEMINI_API_KEY");
-    if (apiKey == null || apiKey.isBlank()) {
-        throw new IllegalStateException("GEMINI_API_KEY is not set.");
-    }
-
-    String endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
-    URL url = new URL(endpoint);
-    HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-
-    conn.setRequestMethod("POST");
-    conn.setRequestProperty("x-goog-api-key", apiKey);
-    conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
-    conn.setDoOutput(true);
-
-    String safePrompt = prompt
-            .replace("\\", "\\\\")
-            .replace("\"", "\\\"")
-            .replace("\n", "\\n");
-
-    String requestBody = """
-            {
-              "contents": [
-                {
-                  "parts": [
-                    {
-                      "text": "%s"
-                    }
-                  ]
-                }
-              ]
-            }
-            """.formatted(safePrompt);
-
-    try (OutputStream os = conn.getOutputStream()) {
-        os.write(requestBody.getBytes(StandardCharsets.UTF_8));
-    }
-
-    int status = conn.getResponseCode();
-    InputStream is = (status >= 200 && status < 300)
-            ? conn.getInputStream()
-            : conn.getErrorStream();
-
-    byte[] bytes = is.readAllBytes();
-    String responseBody = new String(bytes, StandardCharsets.UTF_8);
-
-    if (status < 200 || status >= 300) {
-        throw new RuntimeException("Gemini API error: HTTP " + status + " / " + responseBody);
-    }
-
-    return extractGeminiText(responseBody);
-}
-
-private static String jsonEscape(String s) {
-    if (s == null) {
-        return "";
-    }
-    return s.replace("\\", "\\\\")
-            .replace("\"", "\\\"")
-            .replace("\n", "\\n")
-            .replace("\r", "\\r");
-}
-
-private static String buildSchoolDataPrompt(List<SchoolV2> schools, String question) {
-    StringBuilder sb = new StringBuilder();
-
-    sb.append("""
-            You are an assistant helping recommend Japanese junior high schools based only on the provided school data.
-            Do not invent schools or facts not contained in the data.
-            Be cautious and say "候補" rather than guaranteeing admission.
-            Return the answer in Japanese.
-            For each recommended school, explain the reason based on the provided fields.
-            
-            User question:
-            """).append(question).append("\n\n");
-
-    sb.append("School data:\n");
-
-    for (SchoolV2 s : schools) {
-        sb.append("- 学校名: ").append(nullToEmpty(s.schoolName)).append("\n");
-        sb.append("  入試分類: ").append(nullToEmpty(s.category)).append("\n");
-        sb.append("  公式資料の確認状況: ").append(nullToEmpty(s.verificationStatusLabel)).append("\n");
-        sb.append("  募集人数: ").append(nullToEmpty(s.capacity)).append("\n");
-        sb.append("  試験日: ").append(nullToEmpty(s.examDates)).append("\n");
-        sb.append("  試験科目: ").append(nullToEmpty(s.subjects)).append("\n");
-        sb.append("  試験科目特記: ").append(nullToEmpty(s.alternateSubjects)).append("\n");
-        sb.append("  面接有無: ").append(nullToEmpty(s.interview)).append("\n");
-        sb.append("  英語資格優遇: ").append(nullToEmpty(s.englishQualificationBenefit)).append("\n");
-        sb.append("  備考: ").append(nullToEmpty(s.notes)).append("\n");
-        sb.append("  学校リンク: ").append(nullToEmpty(s.infoLink)).append("\n\n");
-    }
-
-    sb.append("""
-            Please answer in this style:
-            1. 最初に全体コメントを2〜4文で書く
-            2. その後、「候補校:」として学校名を箇条書き
-            3. 各学校ごとに理由を書く
-            4. 最後に「注意点」を短く書く
-            """);
-
-    return sb.toString();
-}
-
-private static String nullToEmpty(String s) {
-    return s == null ? "" : s;
-}
-
     private static String getAppPassword() {
         return null;
         }
@@ -397,6 +238,8 @@ private static String loginPageHtml(String message) {
         FeedbackView.register(routing);
         SchoolRepository repository = new SchoolRepository();
         SchoolV2Repository repositoryV2 = new SchoolV2Repository();
+        SchoolSearchView schoolSearch = new SchoolSearchView(repositoryV2::findAll, System.getenv());
+        schoolSearch.register(routing);
         PageViewStore pageViews = PageViewStore.fromEnvironment();
         AdminAnalyticsService.register(routing, pageViews, System.getenv("ANALYTICS_ADMIN_TOKEN"));
 
@@ -408,22 +251,6 @@ private static String loginPageHtml(String message) {
                 .register("/greet", new GreetService())
 
                 .get("/simple-greet", (req, res) -> res.send("Hello World!"))
-
-.get("/ai/test", (req, res) -> {
-            try {
-                String answer = callGemini("Say hello in Japanese in a friendly way.");
-                res.header("Content-Type", "application/json; charset=UTF-8");
-                res.send("{\"answer\":\"" +
-                        escapeHtml(answer)
-                                .replace("\"", "\\\"")
-                                .replace("\n", "\\n") +
-                        "\"}");
-            } catch (Exception e) {
-                res.status(500);
-                res.send("AI test failed: " + e.getMessage());
-            }
-        })
-
 
                 .get("/login", (req, res) -> {
                     String error = req.query().first("error").orElse("");
@@ -448,36 +275,7 @@ private static String loginPageHtml(String message) {
                     }
                 })
 
-.post("/ai/recommend-schools", (req, res) -> {
-    try {
-        String body = req.content().as(String.class);
-
-        String question = body;
-        String marker = "\"question\":\"";
-        int start = body.indexOf(marker);
-        if (start >= 0) {
-            start += marker.length();
-            int end = body.indexOf("\"", start);
-            if (end > start) {
-                question = body.substring(start, end)
-                        .replace("\\n", "\n")
-                        .replace("\\\"", "\"")
-                        .replace("\\\\", "\\");
-            }
-        }
-
-        List<SchoolV2> schools = repositoryV2.findAll();
-        String prompt = buildSchoolDataPrompt(schools, question);
-        String answer = callGemini(prompt);
-
-        res.header("Content-Type", "application/json; charset=UTF-8");
-        res.send("{\"answer\":\"" + jsonEscape(answer) + "\"}");
-    } catch (Exception e) {
-        res.status(500);
-        res.send("AI recommend failed: " + e.getMessage());
-    }
-}) 
-               .get("/logout", (req, res) -> {
+                .get("/logout", (req, res) -> {
                     res.header("Set-Cookie",
                             LOGIN_COOKIE_NAME + "=; Path=/; Max-Age=0; HttpOnly; SameSite=Lax");
                     res.status(302);
@@ -628,6 +426,8 @@ private static String loginPageHtml(String message) {
                               <script src="/push/push.js" defer></script>
                               <link rel="stylesheet" href="/feedback/feedback.css">
                               <script src="/feedback/feedback.js" defer></script>
+                              <link rel="stylesheet" href="/school-search/search.css">
+                              <script src="/school-search/search.js" defer></script>
                               <style>
                                 * { box-sizing: border-box; }
                                 body {
@@ -718,6 +518,7 @@ private static String loginPageHtml(String message) {
                               </section>
                               <section id="school-push" aria-label="学校の更新通知"></section>
                               __ADMISSION_SUMMARY__
+                              __SCHOOL_SEARCH__
                               <div style="margin-bottom: 12px;">
                                 <a href="/logout">ログアウト</a>
                                 <span aria-hidden="true"> ／ </span><a href="/admin/analytics">管理者用：閲覧統計</a>
@@ -799,6 +600,7 @@ private static String loginPageHtml(String message) {
                                 <tbody>
                             """.replace("__FEEDBACK_FORM__", FeedbackView.render(System.getenv("WEB3FORMS_ACCESS_KEY")))
                                     .replace("__ADMISSION_SUMMARY__", admissionsSummary(schools))
+                                    .replace("__SCHOOL_SEARCH__", schoolSearch.render())
                                     .replace("__ADMISSION_HEADING__", escapeHtml(admissionsHeading(schools))));
 
                     for (SchoolV2 s : schools) {

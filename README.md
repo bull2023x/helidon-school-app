@@ -1018,3 +1018,9 @@ git push origin main
 - 実PDFのオフライン照合：`python scripts/update_nichinoken.py --pdf /path/to/official.pdf --verify-layout`。取得済みPDFでも、現在の版と異なる場合は検証後にデータを書き換えます。通常のネットワーク確認は `python scripts/update_nichinoken.py` です。
 
 保守時は [.agents/skills/school-library-maintenance/SKILL.md](.agents/skills/school-library-maintenance/SKILL.md) に従ってください。自動更新処理はGitHub Actionsが実行し、スキルは手動保守時のCodexの作業手順です。
+
+## 希望条件からの学校検索
+
+学校一覧の「希望から学校を探す」では、「2月の英語入試で英検2級の記載がある学校」のように入力できます。現在の対象年度の掲載データから、入試区分・試験月・英語資格の記載・面接・学校名に合う候補を最大5件表示します。試験日や英語資格などの根拠は、対象年度の確認済み公式資料にリンクします。英語資格の記載は出願資格や合格の判定に使いません。学校ごとの掲載行が対象なので、同じ行の条件が同じ入試回に適用されるかは公式資料で確認してください。
+
+Cloudflare **Workers Free** のアカウントを確認し、Schoolアプリ専用のWorkers AI用トークンを発行した場合は、Renderの環境変数 `CLOUDFLARE_ACCOUNT_ID` と `CLOUDFLARE_API_TOKEN` を設定できます。利用者がAIを選んだ場合、抽出した条件ラベルと確認済みの公開情報をCloudflareに送り、既存候補の順番だけを調整します。入力文や利用者の氏名・連絡先は送信せず、候補・根拠・リンクはアプリ側で生成します。未設定時や無料枠超過などのエラー時は通常の学校検索を使います。 [Workers AI REST API](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) · [無料枠](https://developers.cloudflare.com/workers-ai/platform/pricing/)
