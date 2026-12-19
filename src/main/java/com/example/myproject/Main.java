@@ -561,7 +561,7 @@ private static String loginPageHtml(String message) {
                                     </th>
                                     <th onclick="sortTable(3, false)">募集人数</th>
                                     <th onclick="sortTable(4, false)">試験日</th>
-                                    <th>帰国入試の結果（日能研）</th>
+                                    <th>帰国入試の結果（学校公式・日能研）</th>
                                     <th onclick="sortTable(6, false)">試験科目</th>
                                     <th onclick="sortTable(7, false)">試験科目特記</th>
                                     <th onclick="sortTable(8, false)">面接有無</th>
