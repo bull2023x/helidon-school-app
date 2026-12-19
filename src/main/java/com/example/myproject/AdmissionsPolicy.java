@@ -48,6 +48,7 @@ public final class AdmissionsPolicy {
         if (java.util.Objects.equals(incoming.schoolName, existing.schoolName)
                 && java.util.Objects.equals(incoming.category, existing.category)) {
             if (incoming.admissionResults == null) incoming.admissionResults = existing.admissionResults;
+            if (incoming.officialAdmissionResults == null) incoming.officialAdmissionResults = existing.officialAdmissionResults;
             if (incoming.referenceFacts == null) incoming.referenceFacts = existing.referenceFacts;
         }
         incoming.fieldVerification = proofs;
@@ -71,6 +72,7 @@ public final class AdmissionsPolicy {
             result.deviationReference = null;
         }
         if (result.admissionResults != null && result.admissionResults.path("admissionYear").asInt() != year) result.admissionResults = null;
+        if (result.officialAdmissionResults != null && result.officialAdmissionResults.path("admissionYear").asInt() != year) result.officialAdmissionResults = null;
         if (result.referenceFacts != null && result.referenceFacts.path("admissionYear").asInt() != year) result.referenceFacts = null;
         result.targetAdmissionYear = year;
         result.verificationStatusLabel = verified(source,"examDates",year) && verified(source,"capacity",year)

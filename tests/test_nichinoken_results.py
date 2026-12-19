@@ -26,7 +26,7 @@ class NichinokenResultsTest(unittest.TestCase):
         self.assertEqual(normalize(self.rows,2027),self.rows)
 
     def test_supplement_does_not_mislabel_secondary_data_as_school_official(self):
-        self.assertTrue({5,9,34,95,96}.issubset({r['id'] for r in self.rows if r.get('referenceFacts')}))
+        self.assertTrue({5,9,95,96}.issubset({r['id'] for r in self.rows if r.get('referenceFacts')}))
         for r in self.rows:
             if r.get('referenceFacts'):
                 self.assertIn('未確認',r['capacity'])

@@ -34,6 +34,17 @@ final class AdmissionResultsView {
         return found;
     }
     private static String sourceUrl(int year) { return "https://www.nichinoken.co.jp/np5/nnk/ngs/pdf/" + year + "kekka.pdf"; }
+    private static boolean official(SchoolV2 school, LocalDate now) {
+        JsonNode result = school.officialAdmissionResults;
+        if (!returnee(school) || result == null || !"学校公式".equals(result.path("publisher").asText())
+                || AdmissionsPolicy.targetYear(now) != 2027
+                || result.path("admissionYear").asInt() != AdmissionsPolicy.targetYear(now)) return false;
+        String expected = java.util.Map.of(
+                32L, "https://www.hiroogakuen.ed.jp/2027happyou/2027kikokunyushikekka-j.pdf",
+                34L, "https://hiroo-koishikawa.ed.jp/hk/wp-content/uploads/2026/12/e45b76ea84f89d1ed270eb2b98a3afdb.pdf"
+        ).getOrDefault(school.id, "");
+        return !expected.isEmpty() && expected.equals(result.path("sourceUrl").asText());
+    }
     static boolean valid(SchoolV2 school, LocalDate now) {
         return returnee(school) && school.admissionResults != null
                 && school.admissionResults.path("admissionYear").asInt() == AdmissionsPolicy.targetYear(now)
@@ -63,15 +74,17 @@ final class AdmissionResultsView {
     }
     static String render(SchoolV2 school, LocalDate now) {
         if (!returnee(school)) return "<span class=\"review-note\">帰国入試結果の対象外</span>";
-        if (!valid(school, now) || !school.admissionResults.path("entries").isArray()) {
+        boolean schoolOfficial = official(school, now);
+        JsonNode publication = schoolOfficial ? school.officialAdmissionResults : school.admissionResults;
+        if (!(schoolOfficial || valid(school, now)) || !publication.path("entries").isArray()) {
             return allEnded(school, now)
                     ? "<p class=\"result-ended\">終了済み。実質倍率は未確認です。</p><span class=\"review-note\">日能研資料に該当する回の結果掲載なし。</span>"
                     : "<span class=\"review-note\">日能研資料に該当する回の結果掲載なし。</span>";
         }
-        JsonNode publication = school.admissionResults;
         StringBuilder out = new StringBuilder();
         if (allEnded(school, now)) out.append("<div class=\"ended-schedule\">掲載日程は終了済み</div>");
         else out.append("<div class=\"review-note\">終了した回の結果</div>");
+        if (schoolOfficial) out.append("<div class=\"reference-note\">学校公式の帰国生入試結果。男女計は公式表の合計欄で、男女別の人数を重複加算しません。</div>");
         String note = publication.path("note").asText("");
         if (!note.isBlank()) out.append("<p class=\"reference-note\">").append(h(note)).append("</p>");
         List<JsonNode> entries = new ArrayList<>();
@@ -97,14 +110,17 @@ final class AdmissionResultsView {
             }
             out.append("<div>受験者数：").append(h(entry.path("examined").asText("未確認")))
                     .append("人／合格者数：").append(h(entry.path("passed").asText("未確認")))
-                    .append("人／合格率：").append(rate(entry)).append("</div>")
-                    .append("<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"")
+                    .append("人／合格率：").append(rate(entry)).append("</div>");
+            if (schoolOfficial && entry.path("reportedRatio").isNumber())
+                out.append("<div>学校公表倍率：").append(h(entry.path("reportedRatio").asText())).append("倍（小数1桁）</div>");
+            out.append("<a target=\"_blank\" rel=\"noopener noreferrer\" href=\"")
                     .append(h(publication.path("sourceUrl").asText())).append("#page=")
-                    .append(entry.path("sourcePage").asInt()).append("\">日能研・出典p.")
+                    .append(entry.path("sourcePage").asInt()).append("\">").append(schoolOfficial ? "学校公式" : "日能研").append("・出典p.")
                     .append(entry.path("sourcePage").asInt()).append("</a></section>");
         }
         if (compact) out.append("</details>");
-        return out.append("<div class=\"review-note\">資料更新：").append(h(publication.path("sourceUpdatedAt").asText()))
+        return out.append("<div class=\"review-note\">").append(schoolOfficial ? "資料確認：" : "資料更新：")
+                .append(h(publication.path(schoolOfficial ? "sourceCheckedAt" : "sourceUpdatedAt").asText()))
                 .append("。実質倍率＝受験者数÷合格者数。合格率＝合格者数÷受験者数×100（小数1桁）。</div>").toString();
     }
 }

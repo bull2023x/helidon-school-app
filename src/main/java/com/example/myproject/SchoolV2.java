@@ -28,6 +28,7 @@ public class SchoolV2 {
     public List<JsonNode> admissionsSources = List.of();
     public JsonNode deviationReference;
     public JsonNode admissionResults;
+    public JsonNode officialAdmissionResults;
     public JsonNode referenceFacts;
 
     public SchoolV2() {

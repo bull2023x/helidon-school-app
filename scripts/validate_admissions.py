@@ -10,6 +10,10 @@ from admission_rules import target_admission_year
 
 ROOT = Path(__file__).resolve().parent.parent
 FIELDS = ('capacity','examDates','subjects','alternateSubjects','interview','englishQualificationBenefit','notes')
+OFFICIAL_RESULT_SOURCES = {
+    (2027, 32): 'https://www.hiroogakuen.ed.jp/2027happyou/2027kikokunyushikekka-j.pdf',
+    (2027, 34): 'https://hiroo-koishikawa.ed.jp/hk/wp-content/uploads/2026/12/e45b76ea84f89d1ed270eb2b98a3afdb.pdf',
+}
 
 def verified(row, field, year):
     proof = (row.get('fieldVerification') or {}).get(field) or {}
@@ -36,13 +40,17 @@ def normalize(records, year):
                 source = urlparse(entry.get('sourceUrl', ''))
                 if source.scheme != 'https' or source.hostname != 'www.yotsuyaotsuka.com':
                     raise ValueError(f"A80 requires an official Yotsuya source: {row['schoolName']}")
-        for reference_name in ('admissionResults', 'referenceFacts'):
+        for reference_name in ('admissionResults', 'referenceFacts', 'officialAdmissionResults'):
             reference = row.get(reference_name)
             if reference and reference.get('admissionYear') != year:
                 row.pop(reference_name, None)
                 continue
             if not reference: continue
-            if (reference.get('publisher') != '日能研' or reference.get('sourceUrl') !=
+            if reference_name == 'officialAdmissionResults':
+                if (reference.get('publisher') != '学校公式' or not OFFICIAL_RESULT_SOURCES.get((year, row['id']))
+                        or reference.get('sourceUrl') != OFFICIAL_RESULT_SOURCES[(year, row['id'])]):
+                    raise ValueError('Official result requires the reviewed school PDF')
+            elif (reference.get('publisher') != '日能研' or reference.get('sourceUrl') !=
                     f'https://www.nichinoken.co.jp/np5/nnk/ngs/pdf/{year}kekka.pdf'):
                 raise ValueError('Result references require the reviewed Nichinoken source')
             if '帰国' not in row.get('category', ''):
@@ -58,6 +66,16 @@ def normalize(records, year):
                 start, end = date.fromisoformat(entry['examDate']), date.fromisoformat(entry['examEndDate'])
                 if start > end or start.year not in (year-1, year) or end.year not in (year-1, year):
                     raise ValueError('Result date belongs to the wrong cohort')
+                if reference_name == 'officialAdmissionResults':
+                    if entry['examDate'] not in row.get('examDates', '') or not verified(row, 'examDates', year):
+                        raise ValueError('Official result date must match the verified school schedule')
+                    scholarship = entry.get('scholarshipPassed')
+                    if scholarship is not None and (type(scholarship) is not int or not 0 <= scholarship <= counts[2]):
+                        raise ValueError('Scholarships must be included within accepted applicants')
+                    ratio = entry.get('reportedRatio')
+                    if ratio is not None and (type(ratio) not in (int, float) or not counts[2]
+                            or abs(ratio-counts[1]/counts[2]) > .051):
+                        raise ValueError('Official published ratio disagrees with counts')
                 rate = entry.get('reportedPassRate')
                 if rate is not None and (not isinstance(rate, (int, float)) or not 0 <= rate <= 100
                         or not counts[1] or abs(rate-100*counts[2]/counts[1]) > .051):

@@ -69,6 +69,8 @@ final class WebPushStore {
         facts.set("scores", scores);
         var results = row.path("admissionResults").path("entries");
         if (results.isArray() && !results.isEmpty()) facts.set("admissionResults", results);
+        var officialResults = row.path("officialAdmissionResults").path("entries");
+        if (officialResults.isArray() && !officialResults.isEmpty()) facts.set("officialAdmissionResults", officialResults);
         var referenceCapacity = row.path("referenceFacts").path("capacity");
         if (referenceCapacity.isTextual() && !referenceCapacity.asText().isBlank()) facts.set("referenceCapacity", referenceCapacity);
         return hash(JSON.writeValueAsString(facts));

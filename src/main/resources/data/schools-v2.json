@@ -4041,7 +4041,104 @@
       ],
       "note": "一般入試の代表例です。帰国・英語入試そのものの偏差値ではありません。"
     },
-    "lastRetrievedAt": "2026-12-14T14:55:33+00:00"
+    "lastRetrievedAt": "2026-12-19T19:28:53+09:00",
+    "officialAdmissionResults": {
+      "admissionYear": 2027,
+      "publisher": "学校公式",
+      "sourceUrl": "https://www.hiroogakuen.ed.jp/2027happyou/2027kikokunyushikekka-j.pdf",
+      "contextUrl": "https://www.hiroogakuen.ed.jp/",
+      "sourceTitle": "2027年度広尾学園中学校 帰国生入試結果",
+      "sourceCheckedAt": "2026-12-19",
+      "verifiedAt": "2026-12-19T19:28:53+09:00",
+      "sha256": "df68c67c3cacfe0815cf592f98181d7a44891785af0aa91088d994079bfdb779",
+      "note": "2027年度欄のみ掲載。男女計は公式表の合計欄を転記。特待生は合格者の内数として扱い、合格者数に加算しません。算出倍率は小数2桁、学校公表倍率は小数1桁です。",
+      "entries": [
+        {
+          "resultId": "official-32-2026-12-17-男女",
+          "schoolId": 32,
+          "sourceSchoolName": "広尾学園中学校",
+          "roundLabel": "AG",
+          "examDate": "2026-12-17",
+          "examEndDate": "2026-12-17",
+          "sex": "男女計（公式掲載）",
+          "sourcePage": 1,
+          "applicants": 184,
+          "examined": 174,
+          "passed": 55,
+          "reportedRatio": 3.2
+        },
+        {
+          "resultId": "official-32-2026-12-17-男子",
+          "schoolId": 32,
+          "sourceSchoolName": "広尾学園中学校",
+          "roundLabel": "AG",
+          "examDate": "2026-12-17",
+          "examEndDate": "2026-12-17",
+          "sex": "男子",
+          "sourcePage": 1,
+          "applicants": 81,
+          "examined": 77,
+          "passed": 23,
+          "scholarshipPassed": 0
+        },
+        {
+          "resultId": "official-32-2026-12-17-女子",
+          "schoolId": 32,
+          "sourceSchoolName": "広尾学園中学校",
+          "roundLabel": "AG",
+          "examDate": "2026-12-17",
+          "examEndDate": "2026-12-17",
+          "sex": "女子",
+          "sourcePage": 1,
+          "applicants": 103,
+          "examined": 97,
+          "passed": 32,
+          "scholarshipPassed": 0
+        },
+        {
+          "resultId": "official-32-2026-12-18-男女",
+          "schoolId": 32,
+          "sourceSchoolName": "広尾学園中学校",
+          "roundLabel": "本科・インターSG・医進サイエンス",
+          "examDate": "2026-12-18",
+          "examEndDate": "2026-12-18",
+          "sex": "男女計（公式掲載）",
+          "sourcePage": 1,
+          "applicants": 230,
+          "examined": 213,
+          "passed": 74,
+          "reportedRatio": 2.9
+        },
+        {
+          "resultId": "official-32-2026-12-18-男子",
+          "schoolId": 32,
+          "sourceSchoolName": "広尾学園中学校",
+          "roundLabel": "本科・インターSG・医進サイエンス",
+          "examDate": "2026-12-18",
+          "examEndDate": "2026-12-18",
+          "sex": "男子",
+          "sourcePage": 1,
+          "applicants": 121,
+          "examined": 114,
+          "passed": 41,
+          "scholarshipPassed": 1
+        },
+        {
+          "resultId": "official-32-2026-12-18-女子",
+          "schoolId": 32,
+          "sourceSchoolName": "広尾学園中学校",
+          "roundLabel": "本科・インターSG・医進サイエンス",
+          "examDate": "2026-12-18",
+          "examEndDate": "2026-12-18",
+          "sex": "女子",
+          "sourcePage": 1,
+          "applicants": 109,
+          "examined": 99,
+          "passed": 33,
+          "scholarshipPassed": 0
+        }
+      ]
+    }
   },
   {
     "id": 33,
@@ -4146,7 +4243,7 @@
     "id": 34,
     "schoolName": "広尾学園小石川中学校",
     "category": "帰国入試",
-    "capacity": "2027年度の公式情報を未確認",
+    "capacity": "帰国生AG第1回・第2回で合計25名。本科・インターSGは若干名（学校公式結果表の募集人員欄）。",
     "examDates": "2026-11-21（AG第1回）, 2026-12-14（AG第2回）, 2026-12-15（本科・SG）",
     "subjects": "AG：Japanese（日本語・30分50点）、Mathematics（英語・50分50点）、English（英語・50分100点）、英語・日本語面接。本科・SG：日本語による国語・算数（各50分100点）、日本語面接。",
     "alternateSubjects": "AGの算数は英語で出題。再受験者の面接は初回のみ。",
@@ -4193,6 +4290,12 @@
         "sourceUrl": "https://hiroo-koishikawa.ed.jp/hk/wp-content/themes/hk/assets/pdf/HGKEntranceExamGuidelines_2027.pdf",
         "verifiedAt": "2026-11-25T15:02:21+09:00",
         "pages": "2"
+      },
+      "capacity": {
+        "admissionYear": 2027,
+        "sourceUrl": "https://hiroo-koishikawa.ed.jp/hk/wp-content/uploads/2026/12/e45b76ea84f89d1ed270eb2b98a3afdb.pdf",
+        "verifiedAt": "2026-12-19T19:28:53+09:00",
+        "pages": "1（AG2回分の結合セル25名、本科・SGは若干名）"
       }
     },
     "admissionsSources": [
@@ -4210,9 +4313,18 @@
         ],
         "contextUrl": "https://hiroo-koishikawa.ed.jp/dp/2027/application-requirements/",
         "verifiedAt": "2026-11-25T11:07:10+09:00"
+      },
+      {
+        "url": "https://hiroo-koishikawa.ed.jp/hk/wp-content/uploads/2026/12/e45b76ea84f89d1ed270eb2b98a3afdb.pdf",
+        "admissionYear": 2027,
+        "verifiedAt": "2026-12-19T19:28:53+09:00",
+        "fields": [
+          "capacity"
+        ],
+        "pages": "1"
       }
     ],
-    "verificationStatusLabel": "一部確認済み",
+    "verificationStatusLabel": "日程・人数を確認済み",
     "verificationNote": "2027年度の公式資料を項目ごとに照合。未確認と表示する項目は内容を確定できていません。日程には終了済みの回を含み、予定版はその旨を明記しています。",
     "deviationReference": {
       "admissionYear": 2027,
@@ -4242,7 +4354,7 @@
       ],
       "note": "一般入試の代表例です。帰国・英語入試そのものの偏差値ではありません。"
     },
-    "lastRetrievedAt": "2026-12-14T14:55:33+00:00",
+    "lastRetrievedAt": "2026-12-19T19:28:53+09:00",
     "admissionResults": {
       "admissionYear": 2027,
       "publisher": "日能研",
@@ -4282,15 +4394,140 @@
         }
       ]
     },
-    "referenceFacts": {
+    "officialAdmissionResults": {
       "admissionYear": 2027,
-      "publisher": "日能研",
-      "sourceUrl": "https://www.nichinoken.co.jp/np5/nnk/ngs/pdf/2027kekka.pdf",
-      "sourceTitle": "首都圏帰国生入試結果（日程順）",
-      "sourceUpdatedAt": "2026-12-07",
-      "verifiedAt": "2026-12-11T10:35:32+09:00",
-      "sha256": "975f6352c373ad6e4f62f356f478d7bcccf7e3c7a3b49b3c7d24409b14b1a193",
-      "capacity": "11月21日 AG①：定員欄25名（男女の行に同値記載。共通枠の扱いは学校公式未確認）"
+      "publisher": "学校公式",
+      "sourceUrl": "https://hiroo-koishikawa.ed.jp/hk/wp-content/uploads/2026/12/e45b76ea84f89d1ed270eb2b98a3afdb.pdf",
+      "contextUrl": "https://hiroo-koishikawa.ed.jp/exam",
+      "sourceTitle": "2027年度広尾学園小石川中学校 帰国生入試結果",
+      "sourceCheckedAt": "2026-12-19",
+      "verifiedAt": "2026-12-19T19:28:53+09:00",
+      "sha256": "4a4ae1c6c7f6dd796c9d145cd420838382ad086715a87db46db248c6b043316c",
+      "note": "2027年度欄のみ掲載。男女計は公式表の合計欄を転記。特待生は合格者の内数として扱い、合格者数に加算しません。算出倍率は小数2桁、学校公表倍率は小数1桁です。",
+      "entries": [
+        {
+          "resultId": "official-34-2026-11-21-男女",
+          "schoolId": 34,
+          "sourceSchoolName": "広尾学園小石川中学校",
+          "roundLabel": "AG第1回",
+          "examDate": "2026-11-21",
+          "examEndDate": "2026-11-21",
+          "sex": "男女計（公式掲載）",
+          "sourcePage": 1,
+          "applicants": 156,
+          "examined": 154,
+          "passed": 58,
+          "reportedRatio": 2.7
+        },
+        {
+          "resultId": "official-34-2026-11-21-男子",
+          "schoolId": 34,
+          "sourceSchoolName": "広尾学園小石川中学校",
+          "roundLabel": "AG第1回",
+          "examDate": "2026-11-21",
+          "examEndDate": "2026-11-21",
+          "sex": "男子",
+          "sourcePage": 1,
+          "applicants": 72,
+          "examined": 72,
+          "passed": 30
+        },
+        {
+          "resultId": "official-34-2026-11-21-女子",
+          "schoolId": 34,
+          "sourceSchoolName": "広尾学園小石川中学校",
+          "roundLabel": "AG第1回",
+          "examDate": "2026-11-21",
+          "examEndDate": "2026-11-21",
+          "sex": "女子",
+          "sourcePage": 1,
+          "applicants": 84,
+          "examined": 82,
+          "passed": 28
+        },
+        {
+          "resultId": "official-34-2026-12-14-男女",
+          "schoolId": 34,
+          "sourceSchoolName": "広尾学園小石川中学校",
+          "roundLabel": "AG第2回",
+          "examDate": "2026-12-14",
+          "examEndDate": "2026-12-14",
+          "sex": "男女計（公式掲載）",
+          "sourcePage": 1,
+          "applicants": 131,
+          "examined": 117,
+          "passed": 52,
+          "reportedRatio": 2.3
+        },
+        {
+          "resultId": "official-34-2026-12-14-男子",
+          "schoolId": 34,
+          "sourceSchoolName": "広尾学園小石川中学校",
+          "roundLabel": "AG第2回",
+          "examDate": "2026-12-14",
+          "examEndDate": "2026-12-14",
+          "sex": "男子",
+          "sourcePage": 1,
+          "applicants": 56,
+          "examined": 53,
+          "passed": 20
+        },
+        {
+          "resultId": "official-34-2026-12-14-女子",
+          "schoolId": 34,
+          "sourceSchoolName": "広尾学園小石川中学校",
+          "roundLabel": "AG第2回",
+          "examDate": "2026-12-14",
+          "examEndDate": "2026-12-14",
+          "sex": "女子",
+          "sourcePage": 1,
+          "applicants": 75,
+          "examined": 64,
+          "passed": 32,
+          "scholarshipPassed": 1
+        },
+        {
+          "resultId": "official-34-2026-12-15-男女",
+          "schoolId": 34,
+          "sourceSchoolName": "広尾学園小石川中学校",
+          "roundLabel": "本科・インターSG",
+          "examDate": "2026-12-15",
+          "examEndDate": "2026-12-15",
+          "sex": "男女計（公式掲載）",
+          "sourcePage": 1,
+          "applicants": 159,
+          "examined": 142,
+          "passed": 38,
+          "reportedRatio": 3.7
+        },
+        {
+          "resultId": "official-34-2026-12-15-男子",
+          "schoolId": 34,
+          "sourceSchoolName": "広尾学園小石川中学校",
+          "roundLabel": "本科・インターSG",
+          "examDate": "2026-12-15",
+          "examEndDate": "2026-12-15",
+          "sex": "男子",
+          "sourcePage": 1,
+          "applicants": 75,
+          "examined": 67,
+          "passed": 18
+        },
+        {
+          "resultId": "official-34-2026-12-15-女子",
+          "schoolId": 34,
+          "sourceSchoolName": "広尾学園小石川中学校",
+          "roundLabel": "本科・インターSG",
+          "examDate": "2026-12-15",
+          "examEndDate": "2026-12-15",
+          "sex": "女子",
+          "sourcePage": 1,
+          "applicants": 84,
+          "examined": 75,
+          "passed": 20,
+          "scholarshipPassed": 2
+        }
+      ]
     }
   },
   {

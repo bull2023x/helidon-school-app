@@ -35,6 +35,9 @@ class NichinokenAutoUpdateTest(unittest.TestCase):
         self.assertEqual(report['changedResults'],0)
         self.assertEqual(report['resultRows'],119)
         self.assertEqual(len(mapping['identities']),119)
+        self.assertEqual(
+            [r.get('officialAdmissionResults') for r in rows],
+            [r.get('officialAdmissionResults') for r in self.schools])
 
     def test_changed_counts_update_only_the_correct_school_round_and_sex(self):
         row=next(r for r in self.doc['rows'] if update.deduplicate(r['school'])=='開智日本橋' and r['page']==3 and r['sex']=='男')

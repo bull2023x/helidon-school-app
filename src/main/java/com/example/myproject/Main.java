@@ -72,7 +72,7 @@ public class Main {
                 + "件</p><p>対象年度の公式資料で確認できた項目を表示しています。未確認は未公表を意味しません。"
                 + "人数が他方式との共通枠の場合は、その範囲を記載しています。試験日には終了済みの回を含みます。</p>"
                 + "<p>見出しの日付は最終取得・確認日です。入試内容の確認日は各行の資料確認日時をご覧ください。</p>"
-                + "<p>帰国入試結果は日能研資料（" + escapeHtml(resultsDate) + "更新）の区分別データです。実質倍率＝受験者数÷合格者数。日能研による補完は学校公式の確認済み情報と区別し、相違点を結果欄に注記しています。グレーの学校行は掲載日程がすべて終了。今後の日程がある学校は終了回の結果だけをグレー表示します。 "
+                + "<p>帰国入試結果は日能研資料（" + escapeHtml(resultsDate) + "更新）や学校公式PDFの区分別データです。学校公式の結果を掲載している行は、結果欄の出典リンクに明記しています。実質倍率＝受験者数÷合格者数。日能研による補完は学校公式の確認済み情報と区別し、相違点を結果欄に注記しています。グレーの学校行は掲載日程がすべて終了。今後の日程がある学校は終了回の結果だけをグレー表示します。 "
                 + "<a href=\"https://www.nichinoken.co.jp/np5/nnk/ngs/pdf/" + year
                 + "kekka.pdf\" target=\"_blank\" rel=\"noopener noreferrer\">日能研資料PDF（公式）</a></p></section>";
     }
@@ -81,7 +81,7 @@ public class Main {
         String base = AdmissionsPolicy.targetYear() + "年度 中学受験 帰国入試＆英語入試情報";
         java.time.OffsetDateTime latest = null;
         for (SchoolV2 school : schools) {
-            for (String timestamp : new String[] {school.verifiedAt, school.lastRetrievedAt, school.admissionResults == null ? null : school.admissionResults.path("verifiedAt").asText(null)}) {
+            for (String timestamp : new String[] {school.verifiedAt, school.lastRetrievedAt, school.admissionResults == null ? null : school.admissionResults.path("verifiedAt").asText(null), school.officialAdmissionResults == null ? null : school.officialAdmissionResults.path("verifiedAt").asText(null)}) {
                 if (timestamp == null || timestamp.isBlank()) continue;
                 try {
                     var date = java.time.OffsetDateTime.parse(timestamp);

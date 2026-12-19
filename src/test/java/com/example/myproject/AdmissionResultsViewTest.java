@@ -74,4 +74,32 @@ class AdmissionResultsViewTest {
         ((ObjectNode)item.admissionResults.path("entries").get(0)).put("passed", item.admissionResults.path("entries").get(0).path("passed").asInt()+1);
         assertNotEquals(before,WebPushStore.fingerprint(item));
     }
+    @Test void schoolOfficialResultsOverrideOlderSecondaryResultsAndKeepSourceAndCohort() throws Exception {
+        var item = school(34);
+        var now = LocalDate.of(2026,12,19);
+        String html = AdmissionResultsView.render(item,now);
+        assertTrue(html.contains("学校公式・出典p.1"));
+        assertTrue(html.contains("受験者数：117人／合格者数：52人／合格率：44.4％"));
+        assertTrue(html.contains("実質倍率は2.25倍でした。"));
+        assertTrue(html.contains("学校公表倍率：2.3倍"));
+        assertTrue(html.contains("男女計（公式掲載）"));
+        assertFalse(html.contains("日能研・出典"));
+        var roundtrip = JSON.treeToValue(JSON.valueToTree(item),SchoolV2.class);
+        assertNotNull(roundtrip.officialAdmissionResults);
+        roundtrip.officialAdmissionResults = null;
+        AdmissionsPolicy.inheritUnchangedProofs(roundtrip,item);
+        assertNotNull(roundtrip.officialAdmissionResults);
+        assertNull(AdmissionsPolicy.forYear(item,2028).officialAdmissionResults);
+        assertFalse(AdmissionResultsView.render(item,LocalDate.of(2027,4,1)).contains("受験者数："));
+        item.category = "英語受験";
+        assertFalse(AdmissionResultsView.render(item,now).contains("受験者数："));
+    }
+    @Test void officialCountUpdatesNotifyButAnotherSourceCheckDoesNot() throws Exception {
+        var item = school(32);
+        String before = WebPushStore.fingerprint(item);
+        ((ObjectNode)item.officialAdmissionResults).put("verifiedAt","2026-12-20T00:00:00+09:00");
+        assertEquals(before,WebPushStore.fingerprint(item));
+        ((ObjectNode)item.officialAdmissionResults.path("entries").get(0)).put("passed",54);
+        assertNotEquals(before,WebPushStore.fingerprint(item));
+    }
 }
